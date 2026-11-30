@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { getSettings, getProducts, getSubsidiaries, getNewsEvents } from '@/lib/api'
 import { Card } from '@/components/SectionComponents'
 import { SectionOrbs } from '@/components/ImpactBand'
-import { PiMagnifyingGlassDuotone, PiArrowRightDuotone, PiNewspaperDuotone, PiCalendarDuotone, PiPackageDuotone, PiSquaresFourDuotone } from 'react-icons/pi'
+import { IconSearch, IconArrowRight, IconNews, IconCalendar, IconPackage, IconLayoutGrid } from '@tabler/icons-react'
 import { sectorImage, newsImage, subsidiaryImage } from '@/lib/images'
 import { settingValue } from '@/lib/settingsUtils'
 
@@ -90,7 +90,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
       {total === 0 ? (
         <section className="section-padding bg-white">
           <div className="container-premium text-center py-16">
-            <PiMagnifyingGlassDuotone className="w-16 h-16 mx-auto mb-4 text-lime/40" />
+            <IconSearch className="w-16 h-16 mx-auto mb-4 text-lime/40" />
             <h2 className="text-2xl font-serif text-dark mb-2">Nothing found</h2>
             <p className="text-dark/75 max-w-md mx-auto mb-8">
               Try a different keyword, or browse the site directly.
@@ -108,7 +108,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             <section className="section-padding bg-white">
               <div className="container-premium">
                 <div className="flex items-center gap-2 text-lime font-bold uppercase tracking-wider text-sm mb-6">
-                  <PiSquaresFourDuotone className="w-4 h-4" />
+                  <IconLayoutGrid className="w-4 h-4" />
                   Subsidiaries ({subsidiaryHits.length})
                 </div>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -128,7 +128,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                         <p className="text-dark/75 leading-relaxed mb-4 line-clamp-2 flex-1">{sub.description}</p>
                         <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-4 transition-all">
                           <span>{settingValue(settings, 'subsidiaries_card_link_label', 'Explore')}</span>
-                          <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                          <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </div>
                       </Card>
                     </Link>
@@ -142,7 +142,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             <section className="section-padding bg-cream">
               <div className="container-premium">
                 <div className="flex items-center gap-2 text-lime font-bold uppercase tracking-wider text-sm mb-6">
-                  <PiPackageDuotone className="w-4 h-4" />
+                  <IconPackage className="w-4 h-4" />
                   Products ({productHits.length})
                 </div>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -162,7 +162,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                         <p className="text-dark/75 leading-relaxed mb-4 line-clamp-2 flex-1">{product.description}</p>
                         <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-4 transition-all">
                           <span>{settingValue(settings, 'products_card_link_label', 'View Details')}</span>
-                          <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                          <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </div>
                       </Card>
                     </Link>
@@ -176,7 +176,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             <section className="section-padding bg-white">
               <div className="container-premium">
                 <div className="flex items-center gap-2 text-lime font-bold uppercase tracking-wider text-sm mb-6">
-                  <PiNewspaperDuotone className="w-4 h-4" />
+                  <IconNews className="w-4 h-4" />
                   News &amp; Events ({newsHits.length})
                 </div>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -195,11 +195,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                         <div className="flex items-center gap-2 text-xs text-lime font-medium mb-2">
                           {item.type === 'event' ? (
                             <>
-                              <PiCalendarDuotone className="w-3 h-3" /> Event
+                              <IconCalendar className="w-3 h-3" /> Event
                             </>
                           ) : (
                             <>
-                              <PiNewspaperDuotone className="w-3 h-3" /> News
+                              <IconNews className="w-3 h-3" /> News
                             </>
                           )}
                         </div>
@@ -207,7 +207,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                         <p className="text-dark/75 text-sm leading-relaxed mb-4 line-clamp-2">{item.summary}</p>
                         <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-3 transition-all">
                           <span>{settingValue(settings, 'news_readmore_label', 'Read More')}</span>
-                          <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                          <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </div>
                       </Card>
                     </Link>

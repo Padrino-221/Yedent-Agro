@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getLeader, getSettings } from '@/lib/api'
-import { PiArrowLeftDuotone } from 'react-icons/pi'
+import { IconArrowLeft } from '@tabler/icons-react'
 import { SectionOrbs } from '@/components/ImpactBand'
 import { settingValue } from '@/lib/settingsUtils'
 
@@ -58,7 +58,7 @@ export default async function LeaderProfilePage({ params }: Props) {
       <SectionOrbs />
       <div className="container-premium max-w-5xl relative">
         <Link href="/departments" className="flex w-fit items-center gap-2 text-dark/60 hover:text-dark mb-10 transition-colors">
-          <PiArrowLeftDuotone className="w-4 h-4" />
+          <IconArrowLeft className="w-4 h-4" />
           Back to Leadership
         </Link>
 

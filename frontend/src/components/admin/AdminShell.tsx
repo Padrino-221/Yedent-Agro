@@ -7,38 +7,38 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useAuth } from '@/lib/admin-auth'
 import { Dropdown } from './dropdown'
 import {
-  PiLayoutDuotone,
-  PiPackageDuotone,
-  PiSquaresFourDuotone,
-  PiUsersDuotone,
-  PiMapPinDuotone,
-  PiTrophyDuotone,
-  PiImagesDuotone,
-  PiNewspaperDuotone,
-  PiHandshakeDuotone,
-  PiCrownDuotone,
-  PiGearDuotone,
-  PiSignOutDuotone,
-  PiArrowSquareOutDuotone,
-  PiListDuotone,
-  PiXDuotone,
-  PiShieldCheckDuotone,
-  PiCaretDownDuotone,
-} from 'react-icons/pi'
+  IconLayoutDashboard,
+  IconPackage,
+  IconLayoutGrid,
+  IconUsers,
+  IconMapPin,
+  IconTrophy,
+  IconPhoto,
+  IconNews,
+  IconAffiliate,
+  IconCrown,
+  IconSettings,
+  IconLogout,
+  IconExternalLink,
+  IconMenu2,
+  IconX,
+  IconShieldCheck,
+  IconChevronDown,
+} from '@tabler/icons-react'
 
 const nav = [
-  { name: 'Dashboard', href: '/admin/dashboard', icon: PiLayoutDuotone },
-  { name: 'Products', href: '/admin/products', icon: PiPackageDuotone },
-  { name: 'Subsidiaries', href: '/admin/subsidiaries', icon: PiSquaresFourDuotone },
-  { name: 'Departments', href: '/admin/departments', icon: PiShieldCheckDuotone },
-  { name: 'Sales Reps', href: '/admin/sales-reps', icon: PiMapPinDuotone },
-  { name: 'Awards', href: '/admin/awards', icon: PiTrophyDuotone },
-  { name: 'Hero Slides', href: '/admin/hero-slides', icon: PiImagesDuotone },
-  { name: 'Partners', href: '/admin/partners', icon: PiHandshakeDuotone },
-  { name: 'Leadership', href: '/admin/leadership', icon: PiCrownDuotone },
-  { name: 'News & Events', href: '/admin/news', icon: PiNewspaperDuotone },
-  { name: 'Site Settings', href: '/admin/settings', icon: PiGearDuotone },
-  { name: 'Users', href: '/admin/users', icon: PiUsersDuotone, groupAdminOnly: true },
+  { name: 'Dashboard', href: '/admin/dashboard', icon: IconLayoutDashboard },
+  { name: 'Products', href: '/admin/products', icon: IconPackage },
+  { name: 'Subsidiaries', href: '/admin/subsidiaries', icon: IconLayoutGrid },
+  { name: 'Departments', href: '/admin/departments', icon: IconShieldCheck },
+  { name: 'Sales Reps', href: '/admin/sales-reps', icon: IconMapPin },
+  { name: 'Awards', href: '/admin/awards', icon: IconTrophy },
+  { name: 'Hero Slides', href: '/admin/hero-slides', icon: IconPhoto },
+  { name: 'Partners', href: '/admin/partners', icon: IconAffiliate },
+  { name: 'Leadership', href: '/admin/leadership', icon: IconCrown },
+  { name: 'News & Events', href: '/admin/news', icon: IconNews },
+  { name: 'Site Settings', href: '/admin/settings', icon: IconSettings },
+  { name: 'Users', href: '/admin/users', icon: IconUsers, groupAdminOnly: true },
 ]
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
@@ -137,19 +137,19 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 <span className="block text-white text-sm font-semibold truncate">{user.full_name}</span>
                 <span className="block text-white/50 text-xs capitalize">{user.role.replace('_', ' ')}</span>
               </span>
-              <PiCaretDownDuotone className="w-4 h-4 text-white/40 shrink-0" />
+              <IconChevronDown className="w-4 h-4 text-white/40 shrink-0" />
             </span>
           }
           items={[
             {
               label: 'View live site',
-              icon: <PiArrowSquareOutDuotone className="w-4 h-4" />,
+              icon: <IconExternalLink className="w-4 h-4" />,
               onClick: () => window.open('/', '_blank'),
             },
             { divider: true },
             {
               label: 'Sign out',
-              icon: <PiSignOutDuotone className="w-4 h-4" />,
+              icon: <IconLogout className="w-4 h-4" />,
               danger: true,
               onClick: logout,
             },
@@ -175,7 +175,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       >
         <div className="relative h-full">
           <button type="button" onClick={closeSidebar} aria-label="Close navigation" className="absolute right-2 top-2 z-10 rounded p-2 text-white hover:bg-white/10">
-            <PiXDuotone className="h-5 w-5" />
+            <IconX className="h-5 w-5" />
           </button>
           {sidebar}
         </div>
@@ -196,7 +196,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             aria-controls="admin-mobile-navigation"
             aria-expanded={sidebarOpen}
           >
-            <PiListDuotone className="w-5 h-5" />
+            <IconMenu2 className="w-5 h-5" />
           </button>
         </div>
 

@@ -8,15 +8,7 @@ import { useToast } from '@/lib/toast'
 import { PageHeader, Button, Loading, ErrorState, EmptyState, Badge, Pagination } from './ui'
 import { Dropdown } from './dropdown'
 import { ConfirmDialog } from './overlays'
-import {
-  PiPlusDuotone,
-  PiPencilSimpleDuotone,
-  PiTrashDuotone,
-  PiDotsThreeVerticalDuotone,
-  PiCheckCircleDuotone,
-  PiCircleDuotone,
-  PiCaretDownDuotone,
-} from 'react-icons/pi'
+import { IconPlus, IconPencil, IconTrash, IconDotsVertical, IconCircleCheck, IconCircle, IconChevronDown } from '@tabler/icons-react'
 
 export interface Column<T> {
   key: string
@@ -163,7 +155,7 @@ export default function ResourceList<T extends { id: string }>({
         actions={
           <Link href={newHref}>
             <Button>
-              <PiPlusDuotone className="w-4 h-4" /> New
+              <IconPlus className="w-4 h-4" /> New
             </Button>
           </Link>
         }
@@ -189,7 +181,7 @@ export default function ResourceList<T extends { id: string }>({
                 <span className="inline-flex items-center gap-2 px-3.5 py-2 text-sm bg-white border border-dark/20 rounded hover:border-dark/40">
                   <span className="text-dark/50">{f.label}:</span>
                   <span className="font-semibold text-dark">{active?.label ?? 'All'}</span>
-                  <PiCaretDownDuotone className="w-3.5 h-3.5 text-dark/40" />
+                  <IconChevronDown className="w-3.5 h-3.5 text-dark/40" />
                 </span>
               }
               items={[
@@ -221,7 +213,7 @@ export default function ResourceList<T extends { id: string }>({
             !query ? (
               <Link href={newHref}>
                 <Button>
-                  <PiPlusDuotone className="w-4 h-4" /> Add your first item
+                  <IconPlus className="w-4 h-4" /> Add your first item
                 </Button>
               </Link>
             ) : undefined
@@ -266,29 +258,29 @@ export default function ResourceList<T extends { id: string }>({
                           label={`Actions for ${String((row as Record<string, unknown>).name ?? row.id)}`}
                           trigger={
                             <span className="inline-flex items-center justify-center w-8 h-8 rounded border border-dark/15 text-dark/60 hover:text-dark hover:border-dark/40">
-                              <PiDotsThreeVerticalDuotone className="w-4 h-4" />
+                              <IconDotsVertical className="w-4 h-4" />
                             </span>
                           }
                           items={[
                             {
                               label: publishable?.isPublished(row) ? 'Move to draft' : 'Publish',
                               icon: publishable?.isPublished(row) ? (
-                                <PiCircleDuotone className="w-4 h-4 text-dark/40" />
+                                <IconCircle className="w-4 h-4 text-dark/40" />
                               ) : (
-                                <PiCheckCircleDuotone className="w-4 h-4 text-lime-700" />
+                                <IconCircleCheck className="w-4 h-4 text-lime-700" />
                               ),
                               disabled: !publishable || togglingId === row.id,
                               onClick: () => handleToggle(row),
                             },
                             {
                               label: 'Edit',
-                              icon: <PiPencilSimpleDuotone className="w-4 h-4" />,
+                              icon: <IconPencil className="w-4 h-4" />,
                               onClick: () => router.push(editHref(row)),
                             },
                             { divider: true },
                             {
                               label: 'Delete',
-                              icon: <PiTrashDuotone className="w-4 h-4" />,
+                              icon: <IconTrash className="w-4 h-4" />,
                               danger: true,
                               onClick: () => setDeleteTarget(row),
                             },

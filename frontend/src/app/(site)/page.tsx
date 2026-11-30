@@ -6,7 +6,18 @@ import YouTubeVideo from '@/components/YouTubeVideo'
 import { SectionHeader, Card } from '@/components/SectionComponents'
 import PartnersCarousel from '@/components/PartnersCarousel'
 import { Reveal, RevealStagger, RevealItem, TiltCard, Parallax } from '@/components/Motion'
-import { PiBuildingsDuotone, PiTrophyDuotone, PiShoppingBagDuotone, PiTruckDuotone, PiLeafDuotone, PiUsersDuotone, PiMapPinDuotone, PiPhoneDuotone, PiEnvelopeDuotone, PiArrowRightDuotone } from 'react-icons/pi'
+import {
+  IconBuildingCommunity,
+  IconTrophy,
+  IconShoppingBag,
+  IconTruck,
+  IconLeaf,
+  IconUsers,
+  IconMapPin,
+  IconPhone,
+  IconMail,
+  IconArrowRight,
+} from '@tabler/icons-react'
 import { subsidiaryImage, sectorImage, newsImage } from '@/lib/images'
 import { settingValue, settingRow } from '@/lib/settingsUtils'
 import Link from 'next/link'
@@ -116,7 +127,7 @@ export default async function Home() {
                       <p className="text-dark/75 leading-relaxed mb-6">{sub.description}</p>
                       <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-4 transition-all">
                         <span>{settingValue(settings, 'home_card_link_label', 'Explore')}</span>
-                        <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
+                        <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
                       </div>
                     </div>
                   </Link>
@@ -164,7 +175,7 @@ export default async function Home() {
                       <p className="text-dark/75 leading-relaxed mb-4 line-clamp-2">{product.description}</p>
                       <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-4 transition-all">
                         <span>{settingValue(settings, 'home_view_details_label', 'View Details')}</span>
-                        <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
+                        <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
                       </div>
                     </Card>
                   </Link>
@@ -175,7 +186,7 @@ export default async function Home() {
           <Reveal className="mt-10 text-center">
             <Link href="/products" className="btn-secondary inline-flex group group-hover:gap-4">
               {settingValue(settings, 'home_prod_cta', 'View All Products')}
-              <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </Reveal>
         </div>
@@ -204,7 +215,7 @@ export default async function Home() {
               <RevealItem key={award.id} direction="up">
                 <div className="bg-white/5 border border-white/15 p-8 text-center backdrop-blur-sm hover:border-lime hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 group">
                   <div className="w-16 h-16 mx-auto mb-5 rounded-lg bg-lime/20 flex items-center justify-center text-lime group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
-                    <PiTrophyDuotone className="w-8 h-8" />
+                    <IconTrophy className="w-8 h-8" />
                   </div>
                   {award.image_url && <Image src={award.image_url} alt="" width={160} height={96} className="mb-3 h-24 w-auto object-contain" />}
                   <h3 className="text-lg font-serif text-cream mb-3 leading-snug">{award.title}</h3>
@@ -216,7 +227,7 @@ export default async function Home() {
           <Reveal className="mt-10 text-center">
             <Link href="/about/awards" className="btn-lime inline-flex group hover:gap-4">
               {settingValue(settings, 'home_awards_cta', 'View All Awards')}
-              <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </Reveal>
         </div>
@@ -247,7 +258,7 @@ export default async function Home() {
                   <p className="text-dark/70 leading-relaxed mb-6">{news[0].summary}</p>
                   <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-4 transition-all">
                     <span>{settingValue(settings, 'home_readmore_label', 'Read More')}</span>
-                    <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
+                    <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
                   </div>
                 </div>
               </Link>
@@ -272,7 +283,7 @@ export default async function Home() {
           <Reveal className="mt-10 text-center">
             <Link href="/news" className="btn-secondary inline-flex group hover:gap-4">
               {settingValue(settings, 'home_news_cta', 'All News & Events')}
-              <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </Reveal>
         </div>
@@ -298,7 +309,7 @@ export default async function Home() {
           </Reveal>
           <RevealStagger className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {homeValues.map((value, i) => {
-              const Icons = [PiLeafDuotone, PiUsersDuotone, PiTruckDuotone, PiBuildingsDuotone]
+              const Icons = [IconLeaf, IconUsers, IconTruck, IconBuildingCommunity]
               const Icon = Icons[i % Icons.length]
               return (
                 <RevealItem key={i} direction="up">

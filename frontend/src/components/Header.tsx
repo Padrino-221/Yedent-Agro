@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
-import { FiPhone, FiMail, FiSearch, FiMenu, FiX, FiChevronDown } from 'react-icons/fi'
+import { IconPhone, IconMail, IconSearch, IconMenu2, IconX, IconChevronDown } from '@tabler/icons-react'
 import { useSettings } from '@/lib/useSettings'
 import { settingValue } from '@/lib/settingsUtils'
 import { getSocialLinks } from '@/lib/socials'
@@ -90,7 +90,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
               href={`tel:${phonePrimary.replace(/[^0-9+]/g, '')}`}
               className="flex items-center gap-2 text-white/90 min-w-0"
             >
-              <FiPhone className="w-4 h-4 text-[#82db58] shrink-0" />
+              <IconPhone className="w-4 h-4 text-[#82db58] shrink-0" />
               <span className="text-sm font-medium truncate">{phonePrimary}</span>
             </a>
             <div className="flex items-center text-white/80 shrink-0">
@@ -106,12 +106,12 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
           <div className="hidden lg:flex items-center justify-between py-4 text-sm">
             <div className="flex items-center gap-5">
               <a href={`tel:${phonePrimary.replace(/[^0-9+]/g, '')}`} className="flex items-center gap-2 text-white/90 hover:text-[#82db58] transition-colors">
-                <FiPhone className="w-4 h-4 text-[#82db58]" />
+                <IconPhone className="w-4 h-4 text-[#82db58]" />
                 <span className="font-medium">{phonePrimary}</span>
               </a>
               <span className="text-white/30">|</span>
               <a href={`mailto:${email}`} className="flex items-center gap-2 text-white/90 hover:text-[#82db58] transition-colors">
-                <FiMail className="w-4 h-4 text-[#82db58]" />
+                <IconMail className="w-4 h-4 text-[#82db58]" />
                 <span className="font-medium">{email}</span>
               </a>
               <span className="text-white/30">|</span>
@@ -186,7 +186,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
                     }`}
                   >
                     {navigationLabel(item)}
-                    <FiChevronDown className="w-3.5 h-3.5 text-white/60 group-hover:rotate-180 transition-transform" />
+                    <IconChevronDown className="w-3.5 h-3.5 text-white/60 group-hover:rotate-180 transition-transform" />
                   </Link>
                   <div className="absolute top-full left-0 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                     <div className="bg-[#12281c] border border-white/10 py-2 min-w-[180px]">
@@ -213,7 +213,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
               className="text-white/90 hover:text-[#82db58] transition-colors p-1"
               aria-label="Search"
             >
-              <FiSearch className="w-5 h-5" />
+              <IconSearch className="w-5 h-5" />
             </button>
 
             <Link
@@ -231,7 +231,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}
+            {mobileMenuOpen ? <IconX className="w-6 h-6" /> : <IconMenu2 className="w-6 h-6" />}
           </button>
         </div>
 
@@ -242,7 +242,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
             role="search"
             className="max-w-[1400px] mx-auto mt-3 py-2 px-4 bg-white/10 rounded-md border border-white/20 flex items-center gap-3"
           >
-            <FiSearch className="w-4 h-4 text-white/70" />
+            <IconSearch className="w-4 h-4 text-white/70" />
             <input
               type="text"
               value={searchQuery}
@@ -289,7 +289,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
                 className="p-2 text-white/90 hover:text-white"
                 aria-label="Close menu"
               >
-                <FiX className="w-6 h-6" />
+                <IconX className="w-6 h-6" />
               </button>
             </div>
 

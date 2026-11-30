@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { IconPlayerPlayFilled } from '@tabler/icons-react'
 
 interface YouTubeVideoProps {
   videoUrl: string
@@ -59,9 +60,7 @@ export default function YouTubeVideo({ videoUrl, title, thumbnail, className }: 
       />
       <div className="absolute inset-0 bg-dark/40 rounded-lg flex items-center justify-center transition-opacity hover:bg-dark/50">
         <div className="w-16 h-16 bg-lime rounded-full flex items-center justify-center transform hover:scale-105 transition-transform">
-          <svg className="w-6 h-6 text-dark ml-1" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z" />
-          </svg>
+          <IconPlayerPlayFilled className="w-6 h-6 text-dark ml-1" aria-hidden="true" />
         </div>
       </div>
       {title && (

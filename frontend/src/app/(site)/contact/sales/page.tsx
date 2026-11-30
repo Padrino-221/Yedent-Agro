@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getSettings, getSalesReps, getSubsidiaries, type SalesRep } from '@/lib/api'
 import { SectionHeader } from '@/components/SectionComponents'
-import { PiPhoneDuotone, PiMapPinDuotone, PiArrowLeftDuotone, PiEnvelopeDuotone } from 'react-icons/pi'
+import { IconPhone, IconMapPin, IconArrowLeft, IconMail } from '@tabler/icons-react'
 import { settingValue } from '@/lib/settingsUtils'
 import { SectionOrbs } from '@/components/ImpactBand'
 import Link from 'next/link'
@@ -58,7 +58,7 @@ export default async function SalesNetworkPage() {
         <SectionOrbs />
         <div className="container-premium relative">
           <Link href="/contact" className="flex w-fit items-center gap-2 text-dark/60 hover:text-dark mb-8 transition-colors">
-            <PiArrowLeftDuotone className="w-4 h-4" />
+            <IconArrowLeft className="w-4 h-4" />
             {settingValue(settings, 'sales_back_label', 'Back to Contact')}
           </Link>
           <div className="max-w-3xl mx-auto text-center">
@@ -111,18 +111,18 @@ export default async function SalesNetworkPage() {
                         {settingValue(settings, 'sales_rep_role_label', 'Sales Representative')}
                       </p>
                       <p className="inline-flex items-center gap-1.5 text-dark/75 text-sm mb-3">
-                        <PiMapPinDuotone className="w-3.5 h-3.5 shrink-0 text-lime-700" />
+                        <IconMapPin className="w-3.5 h-3.5 shrink-0 text-lime-700" />
                         {rep.region}
                         {rep.territory ? ` · ${rep.territory}` : ''}
                       </p>
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
                         <a href={`tel:${rep.phone.replace(/[^0-9+]/g, '')}`} className="inline-flex items-center gap-1.5 text-[#214d39] font-semibold text-sm hover:text-[#17392d] transition-colors">
-                          <PiPhoneDuotone className="w-4 h-4" />
+                          <IconPhone className="w-4 h-4" />
                           {rep.phone}
                         </a>
                         {rep.email && (
                           <a href={`mailto:${rep.email}`} className="inline-flex items-center gap-1.5 text-dark/70 font-medium text-sm hover:text-dark transition-colors">
-                            <PiEnvelopeDuotone className="w-4 h-4" />
+                            <IconMail className="w-4 h-4" />
                             {rep.email}
                           </a>
                         )}

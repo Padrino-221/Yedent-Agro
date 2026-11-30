@@ -8,14 +8,7 @@ import { useToast } from '@/lib/toast'
 import { PageHeader, Button, Loading, ErrorState, Badge, inputClass, SelectInput } from '@/components/admin/ui'
 import { Dropdown } from '@/components/admin/dropdown'
 import { ConfirmDialog, Modal } from '@/components/admin/overlays'
-import {
-  PiShieldCheckDuotone,
-  PiPencilSimpleDuotone,
-  PiTrashDuotone,
-  PiDotsThreeVerticalDuotone,
-  PiEyeDuotone,
-  PiEyeSlashDuotone,
-} from 'react-icons/pi'
+import { IconShieldCheck, IconPencil, IconTrash, IconDotsVertical, IconEye, IconEyeOff } from '@tabler/icons-react'
 
 export default function UsersPage() {
   const router = useRouter()
@@ -131,7 +124,7 @@ export default function UsersPage() {
       <div>
         <PageHeader title="Users" />
         <div className="bg-white border border-dark/10 rounded-lg p-8 text-center">
-          <PiShieldCheckDuotone className="w-8 h-8 mx-auto text-dark/30 mb-3" />
+          <IconShieldCheck className="w-8 h-8 mx-auto text-dark/30 mb-3" />
           <p className="text-dark/60">Only group administrators can manage users.</p>
         </div>
       </div>
@@ -160,7 +153,7 @@ export default function UsersPage() {
           <div className="relative">
             <input aria-label="Temporary password" type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Temporary password" required minLength={6} className={`${inputClass} pr-10`} />
             <button type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 px-3 flex items-center text-dark/40 hover:text-dark">
-              {showPassword ? <PiEyeSlashDuotone className="w-4 h-4" /> : <PiEyeDuotone className="w-4 h-4" />}
+              {showPassword ? <IconEyeOff className="w-4 h-4" /> : <IconEye className="w-4 h-4" />}
             </button>
           </div>
           <SelectInput
@@ -212,13 +205,13 @@ export default function UsersPage() {
                         align="right"
                         label={`Actions for ${u.email}`}
                         trigger={                            <span className="inline-flex items-center justify-center w-8 h-8 rounded border border-dark/15 text-dark/60 hover:text-dark hover:border-dark/40">
-                            <PiDotsThreeVerticalDuotone className="w-4 h-4" />
+                            <IconDotsVertical className="w-4 h-4" />
                           </span>
                         }
                         items={[
                           {
                             label: 'Edit user',
-                            icon: <PiPencilSimpleDuotone className="w-4 h-4" />,
+                            icon: <IconPencil className="w-4 h-4" />,
                             onClick: () => openEdit(u),
                           },
                           ...(u.id !== currentUser?.id
@@ -226,7 +219,7 @@ export default function UsersPage() {
                                 { divider: true },
                                 {
                                   label: 'Delete',
-                                  icon: <PiTrashDuotone className="w-4 h-4" />,
+                                  icon: <IconTrash className="w-4 h-4" />,
                                   danger: true,
                                   onClick: () => setDeleteTarget(u),
                                 },
@@ -296,7 +289,7 @@ export default function UsersPage() {
                 className={`${inputClass} pr-10`}
               />
               <button type="button" onClick={() => setShowNewPassword((v) => !v)} aria-label={showNewPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 px-3 flex items-center text-dark/40 hover:text-dark">
-                {showNewPassword ? <PiEyeSlashDuotone className="w-4 h-4" /> : <PiEyeDuotone className="w-4 h-4" />}
+                {showNewPassword ? <IconEyeOff className="w-4 h-4" /> : <IconEye className="w-4 h-4" />}
               </button>
             </div>
           </div>

@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { adminApi, AuthError } from '@/lib/admin-api'
 import { useToast } from '@/lib/toast'
 import { PageHeader, Button, Loading, ErrorState, TextInput, TextArea, Field, inputClass } from '@/components/admin/ui'
-import { PiCaretDownDuotone, PiPlusDuotone, PiTrashDuotone } from 'react-icons/pi'
+import { IconChevronDown, IconPlus, IconTrash } from '@tabler/icons-react'
 import { pages, allSettingKeys, allRowKeys, type PageDef, type SectionDef, type RowDef } from '@/lib/settings-config'
 
 export default function SettingsPage() {
@@ -191,7 +191,7 @@ export default function SettingsPage() {
                       <h3 className="text-base font-bold text-dark">{section.title}</h3>
                       {section.description && <p className="text-sm text-dark/50">{section.description}</p>}
                     </div>
-                    <PiCaretDownDuotone
+                    <IconChevronDown
                       className={`w-5 h-5 text-dark/40 shrink-0 ${isOpen ? 'rotate-180' : ''}`}
                     />
                   </button>
@@ -223,7 +223,7 @@ export default function SettingsPage() {
                                 className="!px-3 !py-1.5 !text-xs"
                                 onClick={() => openRowDialog(rowDef)}
                               >
-                                <PiPlusDuotone className="w-3.5 h-3.5" /> {rowDef.addLabel}
+                                <IconPlus className="w-3.5 h-3.5" /> {rowDef.addLabel}
                               </Button>
                             </div>
                             {rows.length === 0 && (
@@ -325,7 +325,7 @@ function RowEditor({
         className="p-2 text-dark/40 hover:text-red-600 self-start"
         aria-label={`Remove ${rowDef.label.toLowerCase()}`}
       >
-        <PiTrashDuotone className="w-4 h-4" />
+        <IconTrash className="w-4 h-4" />
       </button>
     </div>
   )

@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 import { adminApi, AuthError } from '@/lib/admin-api'
 import type { Subsidiary } from '@/lib/api'
 import { PageHeader, Button, Loading, ErrorState, TextInput, TextArea, NumberInput, SelectInput, Toggle, ImageInput, Field, inputClass } from '@/components/admin/ui'
-import { PiCaretLeftDuotone, PiPlusDuotone, PiTrashDuotone, PiArrowUpDuotone, PiArrowDownDuotone, PiCheckDuotone } from 'react-icons/pi'
+import { IconChevronLeft, IconPlus, IconTrash, IconArrowUp, IconArrowDown, IconCheck } from '@tabler/icons-react'
 import { slugify } from '@/lib/slug'
 
 interface NutritionRow {
@@ -252,7 +252,7 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
         title={isNew ? 'New Product' : 'Edit Product'}
         actions={
           <Link href={backHref} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-dark/60 hover:text-dark">
-            <PiCaretLeftDuotone className="w-4 h-4" /> Back to list
+            <IconChevronLeft className="w-4 h-4" /> Back to list
           </Link>
         }
       />
@@ -261,7 +261,7 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
         {error && <div className="px-4 py-3 bg-red-50 border border-red-200 text-red-700 text-sm rounded">{error}</div>}
         {saved && (
           <div className="px-4 py-3 bg-lime-50 border border-lime-200 text-lime-800 text-sm rounded flex items-center gap-2">
-            <PiCheckDuotone className="w-4 h-4" /> Saved — redirecting…
+            <IconCheck className="w-4 h-4" /> Saved — redirecting…
           </div>
         )}
 
@@ -405,7 +405,7 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
                   className="p-2 text-dark/40 hover:text-dark disabled:opacity-30"
                   aria-label="Move up"
                 >
-                  <PiArrowUpDuotone className="w-4 h-4" />
+                  <IconArrowUp className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
@@ -414,7 +414,7 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
                   className="p-2 text-dark/40 hover:text-dark disabled:opacity-30"
                   aria-label="Move down"
                 >
-                  <PiArrowDownDuotone className="w-4 h-4" />
+                  <IconArrowDown className="w-4 h-4" />
                 </button>
                 <RemoveButton onClick={() => removeRow(steps, setSteps, i)} />
               </div>
@@ -564,7 +564,7 @@ function AddButton({ label, onClick }: { label: string; onClick: () => void }) {
       onClick={onClick}
       className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold uppercase tracking-wide bg-lime-100 text-lime-800 rounded hover:bg-lime-200"
     >
-      <PiPlusDuotone className="w-3.5 h-3.5" /> {label}
+      <IconPlus className="w-3.5 h-3.5" /> {label}
     </button>
   )
 }
@@ -577,7 +577,7 @@ function RemoveButton({ onClick }: { onClick: () => void }) {
       className="p-2 text-dark/40 hover:text-red-600"
       aria-label="Remove"
     >
-      <PiTrashDuotone className="w-4 h-4" />
+      <IconTrash className="w-4 h-4" />
     </button>
   )
 }

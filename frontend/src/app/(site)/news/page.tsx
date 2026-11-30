@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { getSettings, getNewsEvents } from '@/lib/api'
 import { SectionHeader, Card } from '@/components/SectionComponents'
-import { PiNewspaperDuotone, PiCalendarDuotone, PiArrowRightDuotone, PiClockDuotone } from 'react-icons/pi'
+import { IconNews, IconCalendar, IconArrowRight, IconClock } from '@tabler/icons-react'
 import { newsImage } from '@/lib/images'
 import { settingValue } from '@/lib/settingsUtils'
 import { ImpactBand, SectionOrbs } from '@/components/ImpactBand'
@@ -84,14 +84,14 @@ export default async function NewsPage() {
                       />
                     </div>
                 <div className="flex items-center gap-2 text-xs text-lime font-medium mb-2">
-                  <PiNewspaperDuotone className="w-3 h-3" />
+                  <IconNews className="w-3 h-3" />
                   News
                 </div>
                 <h3 className="text-lg font-serif text-dark mb-2 line-clamp-2">{item.title}</h3>
                 <p className="text-dark/75 text-sm leading-relaxed mb-4 line-clamp-2">{item.summary}</p>
                 <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-3 transition-all">
                   <span>{settingValue(settings, 'news_readmore_label', 'Read More')}</span>
-                  <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
                   </Card>
                 </Link>
@@ -124,12 +124,12 @@ export default async function NewsPage() {
                       />
                     </div>
                     <div className="flex items-center gap-2 text-xs text-lime font-medium mb-2">
-                      <PiCalendarDuotone className="w-3 h-3" />
+                      <IconCalendar className="w-3 h-3" />
                       Event
                     </div>
                     {item.event_date && (
                       <div className="flex items-center gap-2 text-xs text-dark/75 mb-2">
-                        <PiClockDuotone className="w-3 h-3" />
+                        <IconClock className="w-3 h-3" />
                         {new Date(item.event_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
                       </div>
                     )}
@@ -137,7 +137,7 @@ export default async function NewsPage() {
                     <p className="text-dark/75 text-sm leading-relaxed mb-4 line-clamp-2">{item.summary}</p>
                     <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-3 transition-all">
                       <span>{settingValue(settings, 'news_viewdetails_label', 'View Details')}</span>
-                      <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </Card>
                 </Link>
@@ -150,7 +150,7 @@ export default async function NewsPage() {
       {newsItems.length === 0 && eventItems.length === 0 && (
         <section className="section-padding bg-white">
           <div className="container-premium text-center py-16">
-            <PiNewspaperDuotone className="w-16 h-16 mx-auto mb-4 text-lime/30" />
+            <IconNews className="w-16 h-16 mx-auto mb-4 text-lime/30" />
             <h2 className="text-2xl font-serif text-dark mb-2">{settingValue(settings, 'news_empty_heading', 'No news or events yet')}</h2>
             <p className="text-dark/75">{settingValue(settings, 'news_empty_body', 'Check back soon for updates from Yedent Agro Group.')}</p>
           </div>

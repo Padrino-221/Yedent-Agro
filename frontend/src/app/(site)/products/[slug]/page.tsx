@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { getSettings, getProductBySlug } from '@/lib/api'
 import YouTubeVideo from '@/components/YouTubeVideo'
 import { SectionHeader, Card } from '@/components/SectionComponents'
-import { PiShoppingBagDuotone, PiLeafDuotone, PiArrowRightDuotone, PiCaretLeftDuotone, PiShieldCheckDuotone, PiPackageDuotone } from 'react-icons/pi'
+import { IconShoppingBag, IconLeaf, IconArrowRight, IconChevronLeft, IconShieldCheck, IconPackage } from '@tabler/icons-react'
 import { sectorImage } from '@/lib/images'
 import Link from 'next/link'
 
@@ -47,7 +47,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       <section className="section-padding bg-cream">
         <div className="container-premium">
           <Link href="/products" className="flex w-fit items-center gap-2 text-dark/60 hover:text-dark mb-8 transition-colors">
-            <PiCaretLeftDuotone className="w-4 h-4" />
+            <IconChevronLeft className="w-4 h-4" />
             Back to Products
           </Link>
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
@@ -93,7 +93,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             {/* Product Info */}
             <div>
               <Link href={`/about/subsidiaries/${subsidiary?.slug}`} className="inline-flex items-center gap-2 text-dark/60 hover:text-dark mb-4 transition-colors">
-                <PiShoppingBagDuotone className="w-4 h-4" />
+                <IconShoppingBag className="w-4 h-4" />
                 {subsidiary?.name}
               </Link>
               <span className="kicker mb-4">
@@ -103,7 +103,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
               {product.fda_registration && (
                 <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/90 backdrop-blur-sm text-xs font-medium text-dark rounded mb-4">
-                  <PiShieldCheckDuotone className="w-3 h-3" />
+                  <IconShieldCheck className="w-3 h-3" />
                   FDA Registered: {product.fda_registration}
                 </div>
               )}
@@ -123,11 +123,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               <div className="flex flex-wrap gap-3">
                 <Link href="/contact" className="btn-lime group">
                   Inquire About This Product
-                  <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link href="/products" className="btn-secondary group">
                   View All Products
-                  <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -148,7 +148,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               {macroNutrients.length > 0 && (
                 <Card>
                   <h3 className="text-xl font-serif text-dark mb-4 flex items-center gap-2">
-                    <PiLeafDuotone className="w-5 h-5 text-lime" />
+                    <IconLeaf className="w-5 h-5 text-lime" />
                     Macronutrients
                   </h3>
                   <div className="space-y-3">
@@ -167,7 +167,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               {microNutrients.length > 0 && (
                 <Card>
                   <h3 className="text-xl font-serif text-dark mb-4 flex items-center gap-2">
-                    <PiPackageDuotone className="w-5 h-5 text-lime" />
+                    <IconPackage className="w-5 h-5 text-lime" />
                     Micronutrients
                   </h3>
                   <div className="grid grid-cols-2 gap-3">

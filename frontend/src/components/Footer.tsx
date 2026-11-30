@@ -2,8 +2,17 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { FiChevronRight, FiArrowUp } from 'react-icons/fi'
-import { PiPhoneDuotone, PiEnvelopeDuotone, PiMapPinDuotone, PiClockDuotone, PiArrowRightDuotone, PiBuildingsDuotone } from 'react-icons/pi'
+import {
+  IconChevronRight,
+  IconArrowUp,
+  IconPhone,
+  IconMail,
+  IconMapPin,
+  IconClock,
+  IconArrowRight,
+  IconBuildingCommunity,
+} from '@tabler/icons-react'
+
 import { useSettings } from '@/lib/useSettings'
 import { settingValue } from '@/lib/settingsUtils'
 import { getSocialLinks } from '@/lib/socials'
@@ -67,7 +76,7 @@ export default function Footer({ initialSettings, subsidiaries }: { initialSetti
                   style={{ borderRadius: 5, fontFamily: "'Archivo Narrow', sans-serif" }}
                 >
                   {settingValue(settings, 'footer_cta_quote_button', 'Request a Quote')}
-                  <PiArrowRightDuotone className="w-4 h-4" />
+                  <IconArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/products"
@@ -129,7 +138,7 @@ export default function Footer({ initialSettings, subsidiaries }: { initialSetti
                       href={link.href}
                       className="group inline-flex items-center gap-1.5 text-white/60 hover:text-white text-sm transition-colors"
                     >
-                      <FiChevronRight className="w-3.5 h-3.5 text-[#AFE67F]/70 group-hover:translate-x-0.5 transition-transform" />
+                      <IconChevronRight className="w-3.5 h-3.5 text-[#AFE67F]/70 group-hover:translate-x-0.5 transition-transform" />
                       {settingValue(settings, link.setting, link.name)}
                     </Link>
                   </li>
@@ -148,7 +157,7 @@ export default function Footer({ initialSettings, subsidiaries }: { initialSetti
                       className="group inline-flex items-center gap-2.5 text-white/60 hover:text-white text-sm transition-colors"
                     >
                       <span className="w-7 h-7 inline-flex items-center justify-center rounded bg-[#AFE67F]/15 text-[#AFE67F] group-hover:bg-[#AFE67F] group-hover:text-[#12281c] transition-colors" style={{ borderRadius: 5 }}>
-                        <PiBuildingsDuotone className="w-3.5 h-3.5" />
+                        <IconBuildingCommunity className="w-3.5 h-3.5" />
                       </span>
                       <span className="group-hover:translate-x-0.5 transition-transform">{name}</span>
                     </Link>
@@ -159,13 +168,13 @@ export default function Footer({ initialSettings, subsidiaries }: { initialSetti
               {/* Contact */}
               <div className="mt-7 pt-6 border-t border-white/10 space-y-3 text-sm">
                 <a href={`tel:${phonePrimary.replace(/[^0-9+]/g, '')}`} className="flex items-center gap-2.5 text-white/60 hover:text-[#AFE67F] transition-colors">
-                  <PiPhoneDuotone className="w-4 h-4 text-[#AFE67F]" /> {phonePrimary}
+                  <IconPhone className="w-4 h-4 text-[#AFE67F]" /> {phonePrimary}
                 </a>
                 <a href={`mailto:${email}`} className="flex items-center gap-2.5 text-white/60 hover:text-[#AFE67F] transition-colors">
-                  <PiEnvelopeDuotone className="w-4 h-4 text-[#AFE67F]" /> {email}
+                  <IconMail className="w-4 h-4 text-[#AFE67F]" /> {email}
                 </a>
                 <div className="flex items-start gap-2.5 text-white/60">
-                  <PiMapPinDuotone className="w-4 h-4 text-[#AFE67F] mt-0.5" /> <span>{address}</span>
+                  <IconMapPin className="w-4 h-4 text-[#AFE67F] mt-0.5" /> <span>{address}</span>
                 </div>
               </div>
             </div>
@@ -175,7 +184,7 @@ export default function Footer({ initialSettings, subsidiaries }: { initialSetti
               <span className="kicker-light mb-5">{settingValue(settings, 'footer_hours_title', 'Office Hours')}</span>
               <div className="bg-white/5 border border-white/10 p-5 mb-6" style={{ borderRadius: 5 }}>
                 <div className="flex items-center gap-2.5 mb-4">
-                  <PiClockDuotone className="w-4 h-4 text-[#AFE67F]" />
+                  <IconClock className="w-4 h-4 text-[#AFE67F]" />
                   <span className="text-sm font-semibold text-white">{settingValue(settings, 'footer_hours_days', 'Monday – Friday')}</span>
                 </div>
                 <p className="text-white/60 text-sm mb-1">{settingValue(settings, 'footer_hours_time', '8:00 AM – 5:00 PM')}</p>
@@ -187,7 +196,7 @@ export default function Footer({ initialSettings, subsidiaries }: { initialSetti
                 style={{ fontFamily: "'Archivo Narrow', sans-serif" }}
               >
                 {settingValue(settings, 'footer_sales_link_label', 'Sales Network')}
-                <PiArrowRightDuotone className="w-4 h-4" />
+                <IconArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -215,7 +224,7 @@ export default function Footer({ initialSettings, subsidiaries }: { initialSetti
               style={{ borderRadius: 5 }}
               aria-label="Back to top"
             >
-              <FiArrowUp className="w-4 h-4" />
+              <IconArrowUp className="w-4 h-4" />
             </button>
           </div>
         </div>

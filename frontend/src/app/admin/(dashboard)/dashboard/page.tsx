@@ -7,18 +7,18 @@ import { adminApi, AuthError } from '@/lib/admin-api'
 import { useAuth } from '@/lib/admin-auth'
 import { PageHeader, Loading, ErrorState } from '@/components/admin/ui'
 import {
-  PiPackageDuotone,
-  PiSquaresFourDuotone,
-  PiShieldCheckDuotone,
-  PiMapPinDuotone,
-  PiTrophyDuotone,
-  PiImagesDuotone,
-  PiHandshakeDuotone,
-  PiCrownDuotone,
-  PiNewspaperDuotone,
-  PiPlusDuotone,
-  PiArrowSquareOutDuotone,
-} from 'react-icons/pi'
+  IconPackage,
+  IconLayoutGrid,
+  IconShieldCheck,
+  IconMapPin,
+  IconTrophy,
+  IconPhoto,
+  IconAffiliate,
+  IconCrown,
+  IconNews,
+  IconPlus,
+  IconExternalLink,
+} from '@tabler/icons-react'
 
 interface Counts {
   products: number
@@ -89,16 +89,16 @@ export default function AdminDashboardPage() {
   }, [load])
 
   const cards = [
-    { label: 'Products', value: counts?.products, sub: counts?.productsPublished === undefined ? undefined : `${counts.productsPublished} published`, href: '/admin/products', icon: PiPackageDuotone },
-    { label: 'Subsidiaries', value: counts?.subsidiaries, href: '/admin/subsidiaries', icon: PiSquaresFourDuotone },
-    { label: 'Departments', value: counts?.departments, href: '/admin/departments', icon: PiShieldCheckDuotone },
-    { label: 'Sales Reps', value: counts?.salesReps, href: '/admin/sales-reps', icon: PiMapPinDuotone },
-    { label: 'Awards', value: counts?.awards, href: '/admin/awards', icon: PiTrophyDuotone },
-    { label: 'Hero Slides', value: counts?.heroSlides, href: '/admin/hero-slides', icon: PiImagesDuotone },
-    { label: 'Partners', value: counts?.partners, href: '/admin/partners', icon: PiHandshakeDuotone },
-    { label: 'Leadership', value: counts?.leaders, href: '/admin/leadership', icon: PiCrownDuotone },
-    { label: 'News & Events', value: counts?.news, href: '/admin/news', icon: PiNewspaperDuotone },
-    ...(isGroupAdmin ? [{ label: 'Admin Users', value: counts?.users, href: '/admin/users', icon: PiShieldCheckDuotone }] : []),
+    { label: 'Products', value: counts?.products, sub: counts?.productsPublished === undefined ? undefined : `${counts.productsPublished} published`, href: '/admin/products', icon: IconPackage },
+    { label: 'Subsidiaries', value: counts?.subsidiaries, href: '/admin/subsidiaries', icon: IconLayoutGrid },
+    { label: 'Departments', value: counts?.departments, href: '/admin/departments', icon: IconShieldCheck },
+    { label: 'Sales Reps', value: counts?.salesReps, href: '/admin/sales-reps', icon: IconMapPin },
+    { label: 'Awards', value: counts?.awards, href: '/admin/awards', icon: IconTrophy },
+    { label: 'Hero Slides', value: counts?.heroSlides, href: '/admin/hero-slides', icon: IconPhoto },
+    { label: 'Partners', value: counts?.partners, href: '/admin/partners', icon: IconAffiliate },
+    { label: 'Leadership', value: counts?.leaders, href: '/admin/leadership', icon: IconCrown },
+    { label: 'News & Events', value: counts?.news, href: '/admin/news', icon: IconNews },
+    ...(isGroupAdmin ? [{ label: 'Admin Users', value: counts?.users, href: '/admin/users', icon: IconShieldCheck }] : []),
   ]
 
   return (
@@ -108,7 +108,7 @@ export default function AdminDashboardPage() {
         description="Manage all the content that powers the Yedent Agro website."
         actions={
           <Link href="/" target="_blank" className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border border-dark/25 text-dark rounded hover:bg-dark hover:text-white">
-            <PiArrowSquareOutDuotone className="w-4 h-4" /> View live site
+            <IconExternalLink className="w-4 h-4" /> View live site
           </Link>
         }
       />
@@ -154,7 +154,7 @@ export default function AdminDashboardPage() {
                   className="inline-flex items-center justify-between gap-2 px-4 py-3 rounded border border-dark/15 text-sm font-semibold text-dark hover:border-lime-700 hover:bg-lime-50"
                 >
                   {a.label}
-                  <PiPlusDuotone className="w-4 h-4 text-lime-700" />
+                  <IconPlus className="w-4 h-4 text-lime-700" />
                 </Link>
               ))}
             </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getSettings, getDepartments, getLeaders, type Leader, type Department } from '@/lib/api'
 import { SectionHeader } from '@/components/SectionComponents'
-import { PiArrowRightDuotone } from 'react-icons/pi'
+import { IconArrowRight } from '@tabler/icons-react'
 import { settingValue } from '@/lib/settingsUtils'
 import { ImpactBand, SectionOrbs } from '@/components/ImpactBand'
 
@@ -64,7 +64,7 @@ function LeaderCard({ leader }: { leader: Leader }) {
         <p className="text-lime-700 text-[11px] font-bold uppercase tracking-[0.18em] mb-4">{leader.position}</p>
         <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark/55 group-hover:text-lime-700 transition-colors">
           View profile
-          <PiArrowRightDuotone className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          <IconArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
         </span>
       </div>
     </Link>

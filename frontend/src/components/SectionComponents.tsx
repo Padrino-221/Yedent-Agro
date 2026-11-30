@@ -3,7 +3,7 @@
 import { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { PiArrowRightDuotone } from 'react-icons/pi'
+import { IconArrowRight } from '@tabler/icons-react'
 import { useSettings } from '@/lib/useSettings'
 import { settingValue } from '@/lib/settingsUtils'
 
@@ -30,11 +30,11 @@ export function CTABlock() {
       <div className="flex flex-wrap justify-center gap-4">
         <Link href="/contact" className="btn-lime !px-8 !py-4 text-base group">
           {settingValue(settings, 'cta_contact_label', 'Contact Us')}
-          <PiArrowRightDuotone className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+          <IconArrowRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
         </Link>
         <Link href="/products" className="btn-white group !px-8 !py-4 text-base">
           {settingValue(settings, 'cta_products_label', 'Explore Products')}
-          <PiArrowRightDuotone className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          <IconArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>
     </motion.div>

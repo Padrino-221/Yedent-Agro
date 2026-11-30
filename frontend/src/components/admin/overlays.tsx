@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { PiXDuotone, PiWarningCircleDuotone, PiTrashDuotone } from 'react-icons/pi'
+import { IconX, IconAlertCircle, IconTrash } from '@tabler/icons-react'
 import { Button } from './ui'
 
 export function Modal({
@@ -72,7 +72,7 @@ export function Modal({
             className="shrink-0 p-1.5 rounded text-dark/40 hover:text-dark hover:bg-dark/5"
             aria-label="Close dialog"
           >
-            <PiXDuotone className="w-5 h-5" />
+            <IconX className="w-5 h-5" />
           </button>
         </div>
         {children && <div className="px-6 py-5">{children}</div>}
@@ -105,7 +105,7 @@ export function ConfirmDelete({
   return (
     <>
       <Button variant="danger" onClick={() => setOpen(true)} className="!px-3 !py-1.5" aria-label="Delete">
-        <PiTrashDuotone className="w-3.5 h-3.5" />
+        <IconTrash className="w-3.5 h-3.5" />
       </Button>
       <ConfirmDialog
         open={open}
@@ -155,7 +155,7 @@ export function ConfirmDialog({
     >
       <div className="flex items-start gap-3">
         <div className="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center shrink-0">
-          <PiWarningCircleDuotone className="w-5 h-5 text-red-600" />
+          <IconAlertCircle className="w-5 h-5 text-red-600" />
         </div>
         <p className="text-sm text-dark/70 leading-relaxed pt-1.5">{message}</p>
       </div>

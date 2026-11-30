@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { getSettings, getSubsidiaries } from '@/lib/api'
 import Link from 'next/link'
 import { SectionHeader, Card } from '@/components/SectionComponents'
-import { PiBuildingsDuotone, PiUsersDuotone, PiLeafDuotone, PiTruckDuotone, PiArrowRightDuotone } from 'react-icons/pi'
+import { IconBuildingCommunity, IconUsers, IconLeaf, IconTruck, IconArrowRight } from '@tabler/icons-react'
 import { subsidiaryImage } from '@/lib/images'
 import { settingValue, settingRow } from '@/lib/settingsUtils'
 import { ImpactBand, SectionOrbs } from '@/components/ImpactBand'
@@ -40,7 +40,7 @@ export default async function SubsidiariesPage() {
     { heading: 'Processing & Fortification', body: 'Yedent Agro Foods produces fortified cereal-legume foods; Yedent Agro Bulk produces industrial semi-finished goods.' },
     { heading: 'Distribution & Sales', body: 'Nationwide sales network covering Bono, Bono East, and Ashanti regions with dedicated representatives.' },
   ])
-  const chainIcons = [PiLeafDuotone, PiBuildingsDuotone, PiTruckDuotone]
+  const chainIcons = [IconLeaf, IconBuildingCommunity, IconTruck]
 
   return (
     <>
@@ -74,7 +74,7 @@ export default async function SubsidiariesPage() {
                   <p className="text-dark/75 leading-relaxed mb-6">{sub.description}</p>
                   <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-4 transition-all">
                     <span>{settingValue(settings, 'subsidiaries_card_link_label', 'Explore')}</span>
-                    <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
+                    <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
                   </div>
                 </div>
               </Link>

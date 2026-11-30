@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { getSettings } from '@/lib/api'
 import { Card } from '@/components/SectionComponents'
 import Link from 'next/link'
-import { PiPhoneDuotone, PiEnvelopeDuotone, PiMapPinDuotone, PiArrowRightDuotone, PiClockDuotone, PiGlobeDuotone } from 'react-icons/pi'
+import { IconPhone, IconMail, IconMapPin, IconArrowRight, IconClock, IconGlobe } from '@tabler/icons-react'
 import { contactImage } from '@/lib/images'
 import { settingValue } from '@/lib/settingsUtils'
 import { SectionOrbs } from '@/components/ImpactBand'
@@ -61,7 +61,7 @@ export default async function ContactPage() {
                 {(settings?.head_office_address || settings?.head_office_plot || settings?.gps_address) && (
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-lg bg-lime/20 flex items-center justify-center text-lime flex-shrink-0">
-                      <PiMapPinDuotone className="w-6 h-6" />
+                      <IconMapPin className="w-6 h-6" />
                     </div>
                     <div>
                       <p className="font-semibold text-dark">{settingValue(settings, 'contact_address_label', 'Address')}</p>
@@ -74,7 +74,7 @@ export default async function ContactPage() {
 
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-lg bg-lime/20 flex items-center justify-center text-lime flex-shrink-0">
-                    <PiPhoneDuotone className="w-6 h-6" />
+                    <IconPhone className="w-6 h-6" />
                   </div>
                   <div>
                     <p className="font-semibold text-dark">{settingValue(settings, 'contact_phone_label', 'Phone')}</p>
@@ -90,7 +90,7 @@ export default async function ContactPage() {
 
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-lg bg-lime/20 flex items-center justify-center text-lime flex-shrink-0">
-                    <PiEnvelopeDuotone className="w-6 h-6" />
+                    <IconMail className="w-6 h-6" />
                   </div>
                   <div>
                     <p className="font-semibold text-dark">{settingValue(settings, 'contact_email_label', 'Email')}</p>
@@ -105,7 +105,7 @@ export default async function ContactPage() {
                 {settings?.working_hours && (
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-lg bg-lime/20 flex items-center justify-center text-lime flex-shrink-0">
-                      <PiClockDuotone className="w-6 h-6" />
+                      <IconClock className="w-6 h-6" />
                     </div>
                     <div>
                       <p className="font-semibold text-dark">{settingValue(settings, 'contact_hours_label', 'Working Hours')}</p>
@@ -117,7 +117,7 @@ export default async function ContactPage() {
                 {settings?.website && (
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-lg bg-lime/20 flex items-center justify-center text-lime flex-shrink-0">
-                      <PiGlobeDuotone className="w-6 h-6" />
+                      <IconGlobe className="w-6 h-6" />
                     </div>
                     <div>
                       <p className="font-semibold text-dark">{settingValue(settings, 'contact_website_label', 'Website')}</p>
@@ -180,7 +180,7 @@ export default async function ContactPage() {
                 </div>
                 <button type="submit" className="btn-lime w-full justify-center group">
                   {settingValue(settings, 'contact_form_submit', 'Send Message')}
-                  <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
               </ContactForm>
               <p className="mt-2 text-sm text-dark/70">This opens a draft in your email app for you to send.</p>
@@ -203,7 +203,7 @@ export default async function ContactPage() {
                 </p>
                 <Link href="/contact/sales" className="btn-lime group inline-flex">
                   {settingValue(settings, 'contact_sales_button', 'Find Your Local Representative')}
-                  <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
               <div className="relative">

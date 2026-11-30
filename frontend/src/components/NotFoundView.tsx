@@ -1,12 +1,5 @@
 import Link from 'next/link'
-import {
-  PiHouseDuotone,
-  PiBuildingsDuotone,
-  PiPackageDuotone,
-  PiNewspaperDuotone,
-  PiArrowRightDuotone,
-  PiMapTrifoldDuotone,
-} from 'react-icons/pi'
+import { IconHome, IconBuildingCommunity, IconPackage, IconNews, IconArrowRight, IconMap } from '@tabler/icons-react'
 
 const quickLinks = [
   { label: 'Products', href: '/products' },
@@ -20,25 +13,25 @@ const destinations = [
     href: '/',
     label: 'Home',
     description: 'Back to the Yedent Agro homepage.',
-    icon: PiHouseDuotone,
+    icon: IconHome,
   },
   {
     href: '/about',
     label: 'About the Group',
     description: 'Our story, subsidiaries and awards.',
-    icon: PiBuildingsDuotone,
+    icon: IconBuildingCommunity,
   },
   {
     href: '/products',
     label: 'Our Products',
     description: 'Fortified foods, animal feed and ingredients.',
-    icon: PiPackageDuotone,
+    icon: IconPackage,
   },
   {
     href: '/news',
     label: 'News & Events',
     description: 'Latest announcements and exhibitions.',
-    icon: PiNewspaperDuotone,
+    icon: IconNews,
   },
 ]
 
@@ -82,7 +75,7 @@ export default function NotFoundView() {
           <div className="flex flex-wrap justify-center gap-4 mt-10">
             <Link href="/" className="btn-lime">
               Back to Home
-              <PiArrowRightDuotone className="w-4 h-4" />
+              <IconArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/contact"
@@ -132,7 +125,7 @@ export default function NotFoundView() {
                   <p className="text-dark/70 text-sm leading-relaxed mb-5 flex-1">{description}</p>
                   <span className="inline-flex items-center gap-2 text-[#233F2E] font-bold text-xs uppercase tracking-[0.08em] group-hover:gap-3.5 transition-all" style={{ fontFamily: "'Archivo Narrow', sans-serif" }}>
                     Visit
-                    <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    <IconArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>
               </Link>
@@ -145,7 +138,7 @@ export default function NotFoundView() {
               className="inline-flex items-center gap-2 text-[#233F2E] font-bold text-sm uppercase tracking-[0.06em] hover:text-lime-700 transition-colors"
               style={{ fontFamily: "'Archivo Narrow', sans-serif" }}
             >
-              <PiMapTrifoldDuotone className="w-4 h-4" />
+              <IconMap className="w-4 h-4" />
               Still stuck? Contact our team
             </Link>
           </div>

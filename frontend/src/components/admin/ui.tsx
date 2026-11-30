@@ -3,7 +3,7 @@
 import { useRef, useState, type ReactNode, type ChangeEvent, type FormEvent } from 'react'
 import { uploadImage, uploadVideo } from '@/lib/admin-api'
 import { Dropdown } from './dropdown'
-import { PiUploadSimpleDuotone, PiTrashDuotone, PiWarningCircleDuotone, PiCheckDuotone, PiCaretLeftDuotone, PiCaretRightDuotone, PiVideoCameraDuotone } from 'react-icons/pi'
+import { IconUpload, IconTrash, IconAlertCircle, IconCheck, IconChevronLeft, IconChevronRight, IconVideo } from '@tabler/icons-react'
 
 // ---------- Layout primitives ----------
 
@@ -90,7 +90,7 @@ export function Loading() {
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <div className="py-16 text-center">
-      <PiWarningCircleDuotone className="w-8 h-8 mx-auto text-red-500 mb-3" />
+      <IconAlertCircle className="w-8 h-8 mx-auto text-red-500 mb-3" />
       <p className="text-dark/70 mb-4">{message}</p>
       {onRetry && (
         <Button variant="secondary" onClick={onRetry}>
@@ -303,7 +303,7 @@ export function ImageInput({
           disabled={uploading}
           className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-lime-100 text-lime-800 rounded hover:bg-lime-200 disabled:opacity-50"
         >
-          <PiUploadSimpleDuotone className="w-4 h-4" />
+          <IconUpload className="w-4 h-4" />
           {uploading ? 'Uploading…' : 'Upload'}
         </button>
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
@@ -319,7 +319,7 @@ export function ImageInput({
             className="absolute top-1.5 right-1.5 w-7 h-7 bg-white/90 rounded flex items-center justify-center text-red-600 hover:bg-white shadow"
             aria-label="Remove image"
           >
-            <PiTrashDuotone className="w-4 h-4" />
+            <IconTrash className="w-4 h-4" />
           </button>
         </div>
       )}
@@ -375,7 +375,7 @@ export function VideoInput({
           disabled={uploading}
           className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-lime-100 text-lime-800 rounded hover:bg-lime-200 disabled:opacity-50"
         >
-          <PiUploadSimpleDuotone className="w-4 h-4" />
+          <IconUpload className="w-4 h-4" />
           {uploading ? 'Uploading…' : 'Upload'}
         </button>
         <input ref={fileRef} type="file" accept="video/*" className="hidden" onChange={handleFile} />
@@ -390,7 +390,7 @@ export function VideoInput({
             onClick={() => onChange('')}
             className="inline-flex items-center gap-1.5 text-xs text-red-600 hover:text-red-700"
           >
-            <PiTrashDuotone className="w-4 h-4" /> Remove video
+            <IconTrash className="w-4 h-4" /> Remove video
           </button>
         </div>
       )}
@@ -513,7 +513,7 @@ export function SchemaForm({ fields, initial, onSubmit, submitLabel = 'Save', on
       )}
       {saved && (
         <div className="px-4 py-3 bg-lime-50 border border-lime-200 text-lime-800 text-sm rounded flex items-center gap-2">
-          <PiCheckDuotone className="w-4 h-4" /> Saved successfully
+          <IconCheck className="w-4 h-4" /> Saved successfully
         </div>
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -595,7 +595,7 @@ export function Pagination({
           disabled={page <= 1}
           aria-label="Previous page"
         >
-          <PiCaretLeftDuotone className="w-4 h-4" />
+          <IconChevronLeft className="w-4 h-4" />
         </button>
         {pages.map((p) => (
           <button
@@ -616,7 +616,7 @@ export function Pagination({
           disabled={page >= pageCount}
           aria-label="Next page"
         >
-          <PiCaretRightDuotone className="w-4 h-4" />
+          <IconChevronRight className="w-4 h-4" />
         </button>
       </div>
     </div>

@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useAuth } from '@/lib/admin-auth'
-import { PiLockKeyDuotone, PiEnvelopeDuotone, PiCaretLeftDuotone, PiEyeDuotone, PiEyeSlashDuotone } from 'react-icons/pi'
+import { IconLock, IconMail, IconChevronLeft, IconEye, IconEyeOff } from '@tabler/icons-react'
 
 export default function AdminLoginPage() {
   const { login } = useAuth()
@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
             <div>
               <label className="block text-sm font-semibold text-dark mb-1.5" htmlFor="admin-login-email">Email address</label>
               <div className="relative">
-                <PiEnvelopeDuotone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-dark/35" />
+                <IconMail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-dark/35" />
                 <input
                   id="admin-login-email" type="email"
                   required
@@ -66,7 +66,7 @@ export default function AdminLoginPage() {
             <div>
               <label className="block text-sm font-semibold text-dark mb-1.5" htmlFor="admin-login-password">Password</label>
               <div className="relative">
-                <PiLockKeyDuotone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-dark/35" />
+                <IconLock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-dark/35" />
                 <input
                   id="admin-login-password" type={showPassword ? 'text' : 'password'}
                   required
@@ -82,7 +82,7 @@ export default function AdminLoginPage() {
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-dark/40 hover:text-dark/80 transition-colors"
                 >
-                  {showPassword ? <PiEyeSlashDuotone className="w-4 h-4" /> : <PiEyeDuotone className="w-4 h-4" />}
+                  {showPassword ? <IconEyeOff className="w-4 h-4" /> : <IconEye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function AdminLoginPage() {
 
         <div className="text-center mt-6">
           <Link href="/" className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm">
-            <PiCaretLeftDuotone className="w-4 h-4" /> Back to the website
+            <IconChevronLeft className="w-4 h-4" /> Back to the website
           </Link>
         </div>
       </div>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { PiCaretDownDuotone } from 'react-icons/pi'
+import { IconChevronDown } from '@tabler/icons-react'
 
 export interface DropdownItem {
   label?: string
@@ -155,7 +155,7 @@ export function Dropdown({
       className={`inline-flex items-center gap-1 rounded ${block ? 'w-full' : ''}`}
     >
       {trigger}
-      {caret && <PiCaretDownDuotone className="w-4 h-4 text-dark/40 shrink-0" />}
+      {caret && <IconChevronDown className="w-4 h-4 text-dark/40 shrink-0" />}
     </button>
   )
 

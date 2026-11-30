@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react'
-import { PiCheckCircleDuotone, PiWarningCircleDuotone, PiInfoDuotone, PiXDuotone } from 'react-icons/pi'
+import { IconCircleCheck, IconAlertCircle, IconInfoCircle, IconX } from '@tabler/icons-react'
 
 type ToastVariant = 'success' | 'error' | 'info'
 
@@ -27,17 +27,17 @@ export function useToast(): ToastContextValue {
 
 const variantStyles: Record<ToastVariant, { icon: ReactNode; ring: string; iconColor: string }> = {
   success: {
-    icon: <PiCheckCircleDuotone className="w-5 h-5 text-lime-700" />,
+    icon: <IconCircleCheck className="w-5 h-5 text-lime-700" />,
     ring: 'border-lime-200',
     iconColor: 'text-lime-700',
   },
   error: {
-    icon: <PiWarningCircleDuotone className="w-5 h-5 text-red-600" />,
+    icon: <IconAlertCircle className="w-5 h-5 text-red-600" />,
     ring: 'border-red-200',
     iconColor: 'text-red-600',
   },
   info: {
-    icon: <PiInfoDuotone className="w-5 h-5 text-sky-700" />,
+    icon: <IconInfoCircle className="w-5 h-5 text-sky-700" />,
     ring: 'border-sky-200',
     iconColor: 'text-sky-700',
   },
@@ -86,7 +86,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 className="shrink-0 p-0.5 text-dark/35 hover:text-dark"
                 aria-label="Dismiss"
               >
-                <PiXDuotone className="w-4 h-4" />
+                <IconX className="w-4 h-4" />
               </button>
             </div>
           )

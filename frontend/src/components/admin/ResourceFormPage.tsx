@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { AuthError } from '@/lib/admin-api'
 import { PageHeader, SchemaForm, Loading, ErrorState, type FieldDef } from './ui'
-import { PiCaretLeftDuotone } from 'react-icons/pi'
+import { IconChevronLeft } from '@tabler/icons-react'
 import { slugify } from '@/lib/slug'
 
 export interface ResourceFormPageProps {
@@ -86,7 +86,7 @@ export default function ResourceFormPage({
         title={isNew ? `New ${resourceLabel}` : `Edit ${resourceLabel}`}
         actions={
           <Link href={backHref} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-dark/60 hover:text-dark">
-            <PiCaretLeftDuotone className="w-4 h-4" /> Back to list
+            <IconChevronLeft className="w-4 h-4" /> Back to list
           </Link>
         }
       />

@@ -1,50 +1,51 @@
-import type { IconType } from 'react-icons'
 import {
-  FaFacebookF,
-  FaInstagram,
-  FaXTwitter,
-  FaLinkedinIn,
-  FaYoutube,
-  FaTiktok,
-  FaWhatsapp,
-  FaThreads,
-  FaSnapchat,
-  FaPinterestP,
-  FaTelegram,
-  FaGlobe,
-} from 'react-icons/fa6'
+  type TablerIcon,
+  IconBrandFacebook,
+  IconBrandInstagram,
+  IconBrandX,
+  IconBrandLinkedin,
+  IconBrandYoutube,
+  IconBrandTiktok,
+  IconBrandWhatsapp,
+  IconBrandThreads,
+  IconBrandSnapchat,
+  IconBrandPinterest,
+  IconBrandTelegram,
+  IconGlobe,
+} from '@tabler/icons-react'
+
 import type { SiteSettings } from './api'
 import { settingValue } from './settingsUtils'
 
 export interface SocialLink {
   platform: string
   url: string
-  Icon: IconType
+  Icon: TablerIcon
 }
 
 interface PlatformIcon {
   matcher: RegExp
-  Icon: IconType
+  Icon: TablerIcon
 }
 
 const platformIcons: PlatformIcon[] = [
-  { matcher: /facebook/, Icon: FaFacebookF },
-  { matcher: /instagram/, Icon: FaInstagram },
-  { matcher: /(^|\W)x($|\W)|twitter/, Icon: FaXTwitter },
-  { matcher: /linkedin/, Icon: FaLinkedinIn },
-  { matcher: /youtube/, Icon: FaYoutube },
-  { matcher: /tiktok/, Icon: FaTiktok },
-  { matcher: /whatsapp/, Icon: FaWhatsapp },
-  { matcher: /threads/, Icon: FaThreads },
-  { matcher: /snapchat/, Icon: FaSnapchat },
-  { matcher: /pinterest/, Icon: FaPinterestP },
-  { matcher: /telegram/, Icon: FaTelegram },
+  { matcher: /facebook/, Icon: IconBrandFacebook },
+  { matcher: /instagram/, Icon: IconBrandInstagram },
+  { matcher: /(^|\W)x($|\W)|twitter/, Icon: IconBrandX },
+  { matcher: /linkedin/, Icon: IconBrandLinkedin },
+  { matcher: /youtube/, Icon: IconBrandYoutube },
+  { matcher: /tiktok/, Icon: IconBrandTiktok },
+  { matcher: /whatsapp/, Icon: IconBrandWhatsapp },
+  { matcher: /threads/, Icon: IconBrandThreads },
+  { matcher: /snapchat/, Icon: IconBrandSnapchat },
+  { matcher: /pinterest/, Icon: IconBrandPinterest },
+  { matcher: /telegram/, Icon: IconBrandTelegram },
 ]
 
-function iconForPlatform(platform: string): IconType {
+function iconForPlatform(platform: string): TablerIcon {
   const normalized = platform.toLowerCase().trim()
   const match = platformIcons.find((p) => p.matcher.test(normalized))
-  return match?.Icon ?? FaGlobe
+  return match?.Icon ?? IconGlobe
 }
 
 interface SocialRow {

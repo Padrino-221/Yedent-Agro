@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { getSettings, getSubsidiaries, getAwards } from '@/lib/api'
 import Link from 'next/link'
 import { SectionHeader, Card } from '@/components/SectionComponents'
-import { PiBuildingsDuotone, PiTrophyDuotone, PiArrowRightDuotone, PiUsersDuotone, PiLeafDuotone, PiTruckDuotone } from 'react-icons/pi'
+import { IconBuildingCommunity, IconTrophy, IconArrowRight, IconUsers, IconLeaf, IconTruck } from '@tabler/icons-react'
 import { subsidiaryImage } from '@/lib/images'
 import { settingValue, settingRow } from '@/lib/settingsUtils'
 import { SectionOrbs } from '@/components/ImpactBand'
@@ -55,7 +55,7 @@ export default async function AboutPage() {
     title: v.title ?? '',
     desc: v.description ?? '',
   }))
-  const valueIcons = [PiUsersDuotone, PiLeafDuotone, PiBuildingsDuotone, PiTrophyDuotone, PiTruckDuotone, PiLeafDuotone]
+  const valueIcons = [IconUsers, IconLeaf, IconBuildingCommunity, IconTrophy, IconTruck, IconLeaf]
 
   return (
     <>
@@ -75,11 +75,11 @@ export default async function AboutPage() {
               <div className="flex flex-wrap gap-4">
                 <Link href="/about/subsidiaries" className="btn-lime group">
                   {settingValue(settings, 'about_hero_subs_label', 'Our Subsidiaries')}
-                  <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link href="/about/awards" className="btn-secondary group">
                   {settingValue(settings, 'about_hero_awards_label', 'Awards & Recognition')}
-                  <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -110,14 +110,14 @@ export default async function AboutPage() {
           <div className="grid md:grid-cols-2 gap-8">
             <Card>
               <div className="w-12 h-12 rounded-lg bg-lime/20 flex items-center justify-center text-lime mb-4">
-                <PiLeafDuotone className="w-6 h-6" />
+                <IconLeaf className="w-6 h-6" />
               </div>
               <h3 className="text-2xl font-serif text-dark mb-3">{settingValue(settings, 'about_vision_title', 'Our Vision')}</h3>
               <p className="text-dark/75 leading-relaxed">{vision}</p>
             </Card>
             <Card>
               <div className="w-12 h-12 rounded-lg bg-lime/20 flex items-center justify-center text-lime mb-4">
-                <PiTruckDuotone className="w-6 h-6" />
+                <IconTruck className="w-6 h-6" />
               </div>
               <h3 className="text-2xl font-serif text-dark mb-3">{settingValue(settings, 'about_mission_title', 'Our Mission')}</h3>
               <p className="text-dark/75 leading-relaxed">{mission}</p>
@@ -189,7 +189,7 @@ export default async function AboutPage() {
                   <p className="text-dark/75 leading-relaxed mb-6">{sub.description}</p>
                   <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-4 transition-all">
                     <span>{settingValue(settings, 'home_card_link_label', 'Explore')}</span>
-                    <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
+                    <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
                   </div>
                 </div>
               </Link>
@@ -210,7 +210,7 @@ export default async function AboutPage() {
             {awards.slice(0, 3).map((award) => (
               <Card key={award.id} className="text-center">
                 <div className="w-16 h-16 mx-auto mb-4 rounded-lg bg-lime/20 flex items-center justify-center text-lime">
-                  <PiTrophyDuotone className="w-8 h-8" />
+                  <IconTrophy className="w-8 h-8" />
                 </div>
                 {award.image_url && <Image src={award.image_url} alt="" width={160} height={96} className="mb-3 h-24 w-auto object-contain" />}
                   <h3 className="text-lg font-serif text-dark mb-2">{award.title}</h3>
@@ -221,7 +221,7 @@ export default async function AboutPage() {
           <div className="mt-10 text-center">
             <Link href="/about/awards" className="btn-secondary inline-flex group">
               {settingValue(settings, 'about_awards_cta', 'View All Awards')}
-              <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>

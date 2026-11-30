@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import { getSettings, getSubsidiaries, getDepartments, getSalesReps, getProducts } from '@/lib/api'
 import { SectionHeader, Card } from '@/components/SectionComponents'
-import { PiBuildingsDuotone, PiUsersDuotone, PiLeafDuotone, PiTruckDuotone, PiShoppingBagDuotone, PiArrowRightDuotone } from 'react-icons/pi'
+import { IconBuildingCommunity, IconUsers, IconLeaf, IconTruck, IconShoppingBag, IconArrowRight } from '@tabler/icons-react'
 import { subsidiaryImage, sectorImage } from '@/lib/images'
 import Link from 'next/link'
 
@@ -51,7 +51,7 @@ export default async function SubsidiaryDetailPage({ params }: { params: Promise
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
               <Link href="/about/subsidiaries" className="flex w-fit items-center gap-2 text-dark/60 hover:text-dark mb-6 transition-colors">
-                <PiArrowRightDuotone className="w-4 h-4 rotate-180" />
+                <IconArrowRight className="w-4 h-4 rotate-180" />
                 Back to Subsidiaries
               </Link>
               <span className="kicker mb-4">Our Subsidiaries</span>
@@ -61,11 +61,11 @@ export default async function SubsidiaryDetailPage({ params }: { params: Promise
               <div className="flex flex-wrap gap-4">
                 <Link href="/products" className="btn-lime group">
                   View Products
-                  <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link href="/contact" className="btn-secondary group">
                   Contact Us
-                  <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -140,7 +140,7 @@ export default async function SubsidiaryDetailPage({ params }: { params: Promise
               {orgDepartments.map((dept) => (
                 <Card key={dept.id} className="text-center">
                   <div className="w-14 h-14 mx-auto mb-4 rounded-lg bg-lime/20 flex items-center justify-center text-lime">
-                    <PiBuildingsDuotone className="w-7 h-7" />
+                    <IconBuildingCommunity className="w-7 h-7" />
                   </div>
                   <h3 className="text-lg font-serif text-dark mb-2">{dept.name}</h3>
                   {dept.description && <p className="text-dark/75 text-sm mb-3">{dept.description}</p>}

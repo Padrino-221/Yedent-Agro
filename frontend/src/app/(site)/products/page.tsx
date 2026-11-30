@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { getSettings, getProducts, getSubsidiaries } from '@/lib/api'
 import { SectionHeader, Card } from '@/components/SectionComponents'
-import { PiArrowRightDuotone } from 'react-icons/pi'
+import { IconArrowRight } from '@tabler/icons-react'
 import { sectorImage } from '@/lib/images'
 import { settingValue } from '@/lib/settingsUtils'
 import { ImpactBand, SectionOrbs } from '@/components/ImpactBand'
@@ -111,7 +111,7 @@ export default async function ProductsPage() {
                     <p className="text-dark/75 leading-relaxed mb-4 line-clamp-2 flex-1">{product.description}</p>
                     <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-4 transition-all">
                       <span>{settingValue(settings, 'products_card_link_label', 'View Details')}</span>
-                      <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
+                      <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
                     </div>
                   </Card>
                 </Link>
@@ -147,7 +147,7 @@ export default async function ProductsPage() {
                     <p className="text-dark/75 leading-relaxed mb-4 line-clamp-2 flex-1">{product.description}</p>
                     <div className="flex items-center gap-2 text-dark font-semibold text-sm group-hover:gap-4 transition-all">
                       <span>{settingValue(settings, 'products_card_link_label', 'View Details')}</span>
-                      <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
+                      <IconArrowRight className="w-4 h-4 group-hover:translate-x-1 group-hover:text-lime transition-transform" />
                     </div>
                   </Card>
                 </Link>
