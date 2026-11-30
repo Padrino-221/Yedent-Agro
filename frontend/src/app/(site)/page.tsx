@@ -95,7 +95,7 @@ export default async function Home() {
             />
           </Reveal>
           <RevealStagger className="grid md:grid-cols-3 gap-6">
-            {subsidiaries.map((sub: { id: string; slug: string; name: string; focus_area: string; description: string }) => (
+            {subsidiaries.map(sub => (
               <RevealItem key={sub.id} direction="up">
                 <TiltCard>
                   <Link
@@ -104,7 +104,7 @@ export default async function Home() {
                   >
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <Image
-                        src={subsidiaryImage(sub.slug)}
+                        src={sub.hero_image_url || subsidiaryImage(sub.slug)}
                         alt={sub.name}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
@@ -138,14 +138,14 @@ export default async function Home() {
             />
           </Reveal>
           <RevealStagger className="grid md:grid-cols-3 gap-6">
-            {featuredProducts.map((product: { id: string; slug: string; name: string; sector: string; description: string; fda_registration: string | null }) => (
+            {featuredProducts.map(product => (
               <RevealItem key={product.id} direction="up">
                 <TiltCard className="h-full">
                   <Link href={`/products/${product.slug}`} className="block h-full group">
                     <Card className="h-full">
                       <div className="relative aspect-[4/3] overflow-hidden mb-6">
                         <Image
-                          src={sectorImage(product.sector)}
+                          src={product.cover_image_url || sectorImage(product.sector)}
                           alt={product.name}
                           fill
                           sizes="(max-width: 768px) 100vw, 33vw"
@@ -200,12 +200,13 @@ export default async function Home() {
             </div>
           </Reveal>
           <RevealStagger className="grid md:grid-cols-3 gap-6">
-            {latestAwards.map((award: { id: string; title: string; conferring_body: string; award_year: number }) => (
+            {latestAwards.map(award => (
               <RevealItem key={award.id} direction="up">
                 <div className="bg-white/5 border border-white/15 p-8 text-center backdrop-blur-sm hover:border-lime hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 group">
                   <div className="w-16 h-16 mx-auto mb-5 rounded-lg bg-lime/20 flex items-center justify-center text-lime group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
                     <PiTrophyDuotone className="w-8 h-8" />
                   </div>
+                  {award.image_url && <Image src={award.image_url} alt="" width={160} height={96} className="mb-3 h-24 w-auto object-contain" />}
                   <h3 className="text-lg font-serif text-cream mb-3 leading-snug">{award.title}</h3>
                   <p className="text-cream/55 text-sm">{award.conferring_body} — {award.award_year}</p>
                 </div>
@@ -238,7 +239,7 @@ export default async function Home() {
                 className="card-premium overflow-hidden mb-6 group flex flex-col md:flex-row"
               >
                 <div className="relative md:w-1/2 aspect-[16/9] md:aspect-auto overflow-hidden">
-                  <Image src={newsImage} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                  <Image src={news[0].image_url || newsImage} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover group-hover:scale-110 transition-transform duration-500" />
                 </div>
                 <div className="md:w-1/2 p-8 md:p-10 flex flex-col justify-center">
                   <span className="pill-tag mb-4 self-start">{news[0].type === 'news' ? 'News' : 'Event'}</span>
@@ -253,11 +254,11 @@ export default async function Home() {
             </Reveal>
           )}
           <RevealStagger className="grid md:grid-cols-2 gap-6">
-            {news.slice(1).map((item: { id: string; slug: string; type: string; title: string; summary: string | null }) => (
+            {news.slice(1).map(item => (
               <RevealItem key={item.id} direction="up">
                 <Link href={`/news/${item.slug}`} className="card-premium overflow-hidden group flex gap-5 p-0 h-full">
                   <div className="relative w-36 shrink-0 min-h-full overflow-hidden">
-                    <Image src={newsImage} alt="" fill sizes="144px" className="object-cover group-hover:scale-125 transition-transform duration-500" />
+                    <Image src={item.image_url || newsImage} alt="" fill sizes="144px" className="object-cover group-hover:scale-125 transition-transform duration-500" />
                   </div>
                   <div className="py-5 pr-5 flex flex-col justify-center">
                     <span className="text-xs uppercase tracking-[0.2em] text-lime font-medium mb-2 block">{item.type === 'news' ? 'News' : 'Event'}</span>
@@ -355,7 +356,7 @@ export default async function Home() {
             <Reveal direction="none">
               <div className="text-center mb-10">
                 <span className="kicker justify-center mb-4">Partnerships</span>
-                <h2 className="text-4xl md:text-5xl font-serif text-dark leading-[1.05]">Our Partners</h2>
+                <h2 className="text-4xl md:text-5xl font-serif text-dark leading-[1.05]">{settingValue(settings, 'home_partners_heading', 'Our Partners')}</h2>
               </div>
             </Reveal>
             <PartnersCarousel partners={partners} />

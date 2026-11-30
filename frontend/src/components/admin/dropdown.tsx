@@ -42,6 +42,7 @@ export function Dropdown({
   caret?: boolean
 }) {
   const [open, setOpen] = useState(false)
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null)
   const [pos, setPos] = useState<CSSProperties | null>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -91,9 +92,23 @@ export function Dropdown({
       setOpen(false)
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setOpen(false)
+      const buttons = Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)') ?? [])
+      if (e.key === 'Escape' || e.key === 'Tab') {
+        if (e.key === 'Escape') e.preventDefault()
+        setOpen(false)
+        triggerRef.current?.focus()
+        return
+      }
+      const current = buttons.indexOf(document.activeElement as HTMLButtonElement)
+      if (!buttons.length || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return
+      e.preventDefault()
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? buttons.length - 1 :
+        (current + (e.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length
+      buttons[next]?.focus()
     }
-    function onClose() {
+    function onClose(event: Event) {
+      if (event.target instanceof Node && menuRef.current?.contains(event.target)) return
+      if (menuRef.current?.contains(document.activeElement)) triggerRef.current?.focus({ preventScroll: true })
       setOpen(false)
     }
     document.addEventListener('mousedown', onDocMouseDown)
@@ -109,11 +124,17 @@ export function Dropdown({
   }, [open])
 
   useEffect(() => {
-    if (open) computePos()
+    if (open) {
+      computePos()
+      menuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')?.focus({ preventScroll: true })
+    }
   }, [open, computePos])
 
   function handleToggle() {
-    if (!open) computePos()
+    if (!open) {
+      setPortalTarget(triggerRef.current?.closest('dialog') ?? document.body)
+      computePos()
+    }
     setOpen((o) => !o)
   }
 
@@ -122,6 +143,12 @@ export function Dropdown({
       ref={triggerRef}
       type="button"
       onClick={handleToggle}
+      onKeyDown={(event) => {
+        if (!open && event.key === 'ArrowDown') {
+          event.preventDefault()
+          handleToggle()
+        }
+      }}
       aria-haspopup="menu"
       aria-expanded={open}
       aria-label={label ?? 'Actions'}
@@ -136,7 +163,7 @@ export function Dropdown({
     <div ref={wrapRef} className={`relative ${block ? 'block' : 'inline-block'}`}>
       {triggerButton}
 
-      {open &&
+      {open && portalTarget &&
         createPortal(
           <div
             ref={menuRef}
@@ -151,9 +178,11 @@ export function Dropdown({
                   <button
                     type="button"
                     role="menuitem"
+                    tabIndex={-1}
                     disabled={item.disabled}
                     onClick={() => {
                       setOpen(false)
+                      triggerRef.current?.focus()
                       item.onClick?.()
                     }}
                     className={`w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-left disabled:opacity-40 disabled:cursor-not-allowed ${
@@ -167,7 +196,7 @@ export function Dropdown({
               </div>
             ))}
           </div>,
-          document.body
+          portalTarget
         )}
     </div>
   )

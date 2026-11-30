@@ -1,6 +1,7 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { adminApi, AuthError } from '@/lib/admin-api'
@@ -15,6 +16,11 @@ interface NutritionRow {
   unit: string
   category: 'macro' | 'micro'
 }
+
+const nutritionCategories = [
+  { value: 'macro', label: 'Macronutrients' },
+  { value: 'micro', label: 'Micronutrients' },
+] as const
 
 interface ImageRow {
   image_url: string
@@ -63,21 +69,77 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
     is_published: true,
   })
 
+  const entryDialog = useRef<HTMLDialogElement>(null)
+  const [entryKind, setEntryKind] = useState<'image' | 'step' | 'video'>('image')
+  const [entryValue, setEntryValue] = useState('')
+  const [entryLabel, setEntryLabel] = useState('')
+
+  function openEntryDialog(kind: typeof entryKind) {
+    flushSync(() => {
+      setEntryKind(kind)
+      setEntryValue('')
+      setEntryLabel('')
+    })
+    entryDialog.current?.showModal()
+  }
+
+  function addEntry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const value = entryValue.trim()
+    const label = entryLabel.trim()
+    if (!value) return
+    switch (entryKind) {
+      case 'image':
+        setImages((previous) => [...previous, { image_url: value, caption: label }])
+        break
+      case 'step':
+        setSteps((previous) => [...previous, { instruction: value }])
+        break
+      case 'video':
+        setVideos((previous) => [...previous, { video_url: value, title: label }])
+        break
+    }
+    entryDialog.current?.close()
+  }
+
   const [nutrition, setNutrition] = useState<NutritionRow[]>([])
+  const nutrientDialog = useRef<HTMLDialogElement>(null)
+  const [nutrientIndex, setNutrientIndex] = useState<number | null>(null)
+  const [nutrientDraft, setNutrientDraft] = useState<NutritionRow>({
+    nutrient: '', value: '', unit: '', category: 'macro',
+  })
+
+  function openNutrientDialog(index: number | null) {
+    setNutrientIndex(index)
+    setNutrientDraft(index === null
+      ? { nutrient: '', value: '', unit: '', category: 'macro' }
+      : nutrition[index])
+    nutrientDialog.current?.showModal()
+  }
+
+  function saveNutrient(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const nutrient = nutrientDraft.nutrient.trim()
+    if (!nutrient) return
+    const row = { ...nutrientDraft, nutrient, value: nutrientDraft.value.trim(), unit: nutrientDraft.unit.trim() }
+    setNutrition((previous) => nutrientIndex === null
+      ? [...previous, row]
+      : previous.map((current, index) => index === nutrientIndex ? row : current))
+    nutrientDialog.current?.close()
+  }
   const [images, setImages] = useState<ImageRow[]>([])
   const [steps, setSteps] = useState<StepRow[]>([])
   const [videos, setVideos] = useState<VideoRow[]>([])
 
   const load = useCallback(async () => {
-    setError(null)
     try {
-      const [subs] = await Promise.all([
-        adminApi.subsidiaries.list().catch(() => [] as Subsidiary[]),
+      const [subs, p] = await Promise.all([
+        adminApi.subsidiaries.list(),
         isNew ? Promise.resolve(null) : adminApi.products.get(id),
       ])
       setSubsidiaries(subs)
-      if (!isNew) {
-        const p = await adminApi.products.get(id)
+      setError(null)
+      if (p) {
         setForm({
           name: p.name ?? '',
           slug: p.slug ?? '',
@@ -111,7 +173,9 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
   }, [id, isNew, router])
 
   useEffect(() => {
-    load()
+    let active = true
+    queueMicrotask(() => { if (active) void load() })
+    return () => { active = false }
   }, [load])
 
   const set = (key: string, value: string | boolean) => setForm((prev) => ({ ...prev, [key]: value }))
@@ -261,7 +325,7 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
         <Section
           title="Image gallery"
           action={
-            <AddButton label="Add image" onClick={() => setImages((prev) => [...prev, { image_url: '', caption: '' }])} />
+            <AddButton label="Add image" onClick={() => openEntryDialog('image')} />
           }
         >
           {images.length === 0 && <p className="text-sm text-dark/50">No gallery images yet.</p>}
@@ -272,6 +336,7 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
                   <ImageInput value={img.image_url} onChange={(v) => updateRow(images, setImages, i, { image_url: v })} />
                   <input
                     type="text"
+                    aria-label="Image caption"
                     value={img.caption}
                     placeholder="Caption (optional)"
                     onChange={(e) => updateRow(images, setImages, i, { caption: e.target.value })}
@@ -284,50 +349,29 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
           </div>
         </Section>
 
-        {/* Nutrition */}
-        <Section
-          title="Nutritional facts"
-          action={
-            <AddButton label="Add nutrient" onClick={() => setNutrition((prev) => [...prev, { nutrient: '', value: '', unit: '', category: 'macro' }])} />
-          }
-        >
-          {nutrition.length === 0 && <p className="text-sm text-dark/50">No nutrients added yet.</p>}
-          <div className="space-y-2">
-            {nutrition.map((n, i) => (
-              <div key={i} className="flex gap-2 items-center bg-cream/70 border border-dark/10 rounded p-2.5">
-                <input
-                  type="text"
-                  value={n.nutrient}
-                  placeholder="Nutrient (e.g. Energy)"
-                  onChange={(e) => updateRow(nutrition, setNutrition, i, { nutrient: e.target.value })}
-                  className={`${inputClass} flex-1`}
-                />
-                <input
-                  type="text"
-                  value={n.value}
-                  placeholder="Value"
-                  onChange={(e) => updateRow(nutrition, setNutrition, i, { value: e.target.value })}
-                  className={`${inputClass} w-24`}
-                />
-                <input
-                  type="text"
-                  value={n.unit}
-                  placeholder="Unit"
-                  onChange={(e) => updateRow(nutrition, setNutrition, i, { unit: e.target.value })}
-                  className={`${inputClass} w-24`}
-                />
-                <div className="w-28">
-                  <SelectInput
-                    value={n.category}
-                    onChange={(v) => updateRow(nutrition, setNutrition, i, { category: v as 'macro' | 'micro' })}
-                    options={[
-                      { value: 'macro', label: 'Macro' },
-                      { value: 'micro', label: 'Micro' },
-                    ]}
-                  />
-                </div>
-                <RemoveButton onClick={() => removeRow(nutrition, setNutrition, i)} />
-              </div>
+        <Section title="Nutritional facts" action={<AddButton label="Add nutrient" onClick={() => openNutrientDialog(null)} />}>
+          <div className="grid gap-4 md:grid-cols-2">
+            {nutritionCategories.map((category) => (
+              <section key={category.value} className="min-w-0 rounded border border-dark/10 p-3">
+                <h3 className="mb-2 text-sm font-semibold text-dark">{category.label}</h3>
+                {!nutrition.some((row) => row.category === category.value) && (
+                  <p className="text-sm text-dark/60">No nutrients added yet.</p>
+                )}
+                <ul className="divide-y divide-dark/10">
+                  {nutrition.map((row, index) => row.category === category.value && (
+                    <li key={index} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+                      <div className="min-w-0 break-words">
+                        <span className="font-medium">{row.nutrient}</span>
+                        <span className="ml-2 text-dark/70">{[row.value, row.unit].filter(Boolean).join(' ')}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Button variant="ghost" onClick={() => openNutrientDialog(index)}>Edit</Button>
+                        <RemoveButton onClick={() => removeRow(nutrition, setNutrition, index)} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
           </div>
         </Section>
@@ -336,22 +380,23 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
         <Section
           title="Preparation steps"
           action={
-            <AddButton label="Add step" onClick={() => setSteps((prev) => [...prev, { instruction: '' }])} />
+            <AddButton label="Add step" onClick={() => openEntryDialog('step')} />
           }
         >
           {steps.length === 0 && <p className="text-sm text-dark/50">No preparation steps yet.</p>}
           <div className="space-y-2">
             {steps.map((s, i) => (
-              <div key={i} className="flex gap-2 items-center bg-cream/70 border border-dark/10 rounded p-2.5">
+              <div key={i} className="grid grid-cols-[auto_1fr_auto_auto_auto] gap-1 items-center bg-cream/70 border border-dark/10 rounded p-2 sm:gap-2">
                 <span className="w-8 h-8 rounded bg-lime-100 text-lime-800 flex items-center justify-center font-bold text-sm shrink-0">
                   {i + 1}
                 </span>
                 <input
                   type="text"
+                  aria-label="Step instruction"
                   value={s.instruction}
                   placeholder="Step instruction"
                   onChange={(e) => updateRow(steps, setSteps, i, { instruction: e.target.value })}
-                  className={inputClass}
+                  className={`${inputClass} min-w-0`}
                 />
                 <button
                   type="button"
@@ -381,7 +426,7 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
         <Section
           title="Videos"
           action={
-            <AddButton label="Add video" onClick={() => setVideos((prev) => [...prev, { video_url: '', title: '' }])} />
+            <AddButton label="Add video" onClick={() => openEntryDialog('video')} />
           }
         >
           {videos.length === 0 && <p className="text-sm text-dark/50">No videos yet.</p>}
@@ -391,6 +436,7 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
                 <div className="flex-1 space-y-2">
                   <input
                     type="text"
+                    aria-label="Video URL"
                     value={v.video_url}
                     placeholder="YouTube URL"
                     onChange={(e) => updateRow(videos, setVideos, i, { video_url: e.target.value })}
@@ -398,6 +444,7 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
                   />
                   <input
                     type="text"
+                    aria-label="Video title"
                     value={v.title}
                     placeholder="Title (optional)"
                     onChange={(e) => updateRow(videos, setVideos, i, { title: e.target.value })}
@@ -419,6 +466,79 @@ export default function ProductForm({ id, backHref }: { id: string; backHref: st
           </Link>
         </div>
       </form>
+
+      <dialog
+        ref={entryDialog}
+        aria-labelledby="product-entry-title"
+        className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-xl border border-dark/10 bg-white p-5 text-dark backdrop:bg-black/50 sm:p-6"
+      >
+        <form onSubmit={addEntry} className="space-y-4">
+          <h2 id="product-entry-title" className="text-lg font-bold">Add {entryKind}</h2>
+          {entryKind === 'image' ? (
+            <Field label="Image">
+              <ImageInput value={entryValue} onChange={setEntryValue} />
+            </Field>
+          ) : (
+            <Field label={entryKind === 'step' ? 'Instruction' : 'Video URL'}>
+              <TextInput value={entryValue} onChange={setEntryValue} />
+            </Field>
+          )}
+          {entryKind !== 'step' && (
+            <Field label={entryKind === 'image' ? 'Caption' : 'Title'}>
+              <TextInput value={entryLabel} onChange={setEntryLabel} />
+            </Field>
+          )}
+          <div className="flex justify-end gap-2">
+            <Button variant="ghost" onClick={() => entryDialog.current?.close()}>Cancel</Button>
+            <Button type="submit" disabled={!entryValue.trim()}>Add {entryKind}</Button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog
+        ref={nutrientDialog}
+        aria-labelledby="nutrient-dialog-title"
+        className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-xl border border-dark/10 bg-white p-5 text-dark backdrop:bg-black/50 sm:p-6"
+      >
+        <form onSubmit={saveNutrient} className="space-y-4">
+          <h2 id="nutrient-dialog-title" className="text-lg font-bold">
+            {nutrientIndex === null ? 'Add nutrient' : 'Edit nutrient'}
+          </h2>
+          <Field label="Nutrient name" required>
+            <input
+              className={inputClass}
+              value={nutrientDraft.nutrient}
+              onChange={(event) => setNutrientDraft({ ...nutrientDraft, nutrient: event.target.value })}
+              placeholder="e.g. Energy or Iron"
+              required
+              autoFocus
+            />
+          </Field>
+          <Field label="Category">
+            <select
+              className={inputClass}
+              value={nutrientDraft.category}
+              onChange={(event) => setNutrientDraft({ ...nutrientDraft, category: event.target.value as NutritionRow['category'] })}
+            >
+              {nutritionCategories.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Value">
+              <TextInput value={nutrientDraft.value} onChange={(value) => setNutrientDraft({ ...nutrientDraft, value })} />
+            </Field>
+            <Field label="Unit">
+              <TextInput value={nutrientDraft.unit} onChange={(unit) => setNutrientDraft({ ...nutrientDraft, unit })} placeholder="e.g. mg" />
+            </Field>
+          </div>
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button variant="ghost" onClick={() => nutrientDialog.current?.close()}>Cancel</Button>
+            <Button type="submit" disabled={!nutrientDraft.nutrient.trim()}>
+              {nutrientIndex === null ? 'Add nutrient' : 'Apply changes'}
+            </Button>
+          </div>
+        </form>
+      </dialog>
     </div>
   )
 }

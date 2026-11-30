@@ -1,6 +1,7 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import { adminApi, AuthError } from '@/lib/admin-api'
 import { useToast } from '@/lib/toast'
@@ -18,6 +19,8 @@ export default function SettingsPage() {
   const [savingSection, setSavingSection] = useState<string | null>(null)
   const [activePage, setActivePage] = useState<PageDef>(pages[0])
   const [openSection, setOpenSection] = useState<string>(pages[0].sections[0].id)
+  const rowDialog = useRef<HTMLDialogElement>(null)
+  const [newRow, setNewRow] = useState<RowDef | null>(null)
   const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({})
 
   const openSections = useMemo(() => {
@@ -25,9 +28,9 @@ export default function SettingsPage() {
   }, [openSection])
 
   const load = useCallback(async () => {
-    setError(null)
     try {
       const settings = await adminApi.settings.get()
+      setError(null)
       const next: Record<string, string> = {}
       for (const key of allSettingKeys) {
         next[key] = settings[key] ?? ''
@@ -59,7 +62,9 @@ export default function SettingsPage() {
   }, [router])
 
   useEffect(() => {
-    load()
+    let active = true
+    queueMicrotask(() => { if (active) void load() })
+    return () => { active = false }
   }, [load])
 
   function selectPage(page: PageDef) {
@@ -85,7 +90,7 @@ export default function SettingsPage() {
       for (const r of section.rows ?? []) {
         const rows = rowValues[r.key] ?? []
         const clean = rows.filter((row) => Object.values(row).some((v) => (v ?? '').trim() !== ''))
-        payload[r.key] = clean.length ? JSON.stringify(clean) : null
+        payload[r.key] = JSON.stringify(clean)
       }
       await adminApi.settings.save(payload)
       toast.success(`${section.title} saved`)
@@ -106,10 +111,19 @@ export default function SettingsPage() {
     })
   }
 
-  function addRow(rowKey: string, rowDef: RowDef) {
-    const blank: Record<string, string> = {}
-    for (const f of rowDef.fields) blank[f.key] = ''
-    setRowValues((prev) => ({ ...prev, [rowKey]: [...(prev[rowKey] ?? []), blank] }))
+  function openRowDialog(row: RowDef) {
+    flushSync(() => setNewRow(row))
+    rowDialog.current?.showModal()
+  }
+
+  function addRow(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!newRow) return
+    const data = new FormData(event.currentTarget)
+    const row = Object.fromEntries(newRow.fields.map(({ key }) => [key, String(data.get(key) ?? '').trim()]))
+    if (!Object.values(row).some(Boolean)) return
+    setRowValues((prev) => ({ ...prev, [newRow.key]: [...(prev[newRow.key] ?? []), row] }))
+    rowDialog.current?.close()
   }
 
   function removeRow(rowKey: string, index: number) {
@@ -207,7 +221,7 @@ export default function SettingsPage() {
                               <Button
                                 variant="secondary"
                                 className="!px-3 !py-1.5 !text-xs"
-                                onClick={() => addRow(rowDef.key, rowDef)}
+                                onClick={() => openRowDialog(rowDef)}
                               >
                                 <PiPlusDuotone className="w-3.5 h-3.5" /> {rowDef.addLabel}
                               </Button>
@@ -227,7 +241,7 @@ export default function SettingsPage() {
                       })}
 
                       <div className="mt-5 flex items-center gap-3">
-                        <Button onClick={() => saveSection(section)} disabled={savingSection === section.id}>
+                        <Button onClick={() => saveSection(section)} disabled={savingSection !== null}>
                           {savingSection === section.id ? 'Saving…' : 'Save section'}
                         </Button>
                       </div>
@@ -239,6 +253,29 @@ export default function SettingsPage() {
           </div>
         </div>
       </div>
+      <dialog
+        ref={rowDialog}
+        onClose={() => setNewRow(null)}
+        aria-labelledby="settings-row-title"
+        className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-xl border border-dark/10 bg-white p-5 text-dark backdrop:bg-black/50 sm:p-6"
+      >
+        {newRow && (
+          <form onSubmit={addRow} className="space-y-4">
+            <h2 id="settings-row-title" className="text-lg font-bold">{newRow.addLabel}</h2>
+            {newRow.fields.map((field, index) => (
+              <Field key={field.key} label={field.label}>
+                {field.type === 'textarea'
+                  ? <textarea name={field.key} autoFocus={index === 0} className={inputClass} placeholder={field.placeholder} rows={3} />
+                  : <input name={field.key} autoFocus={index === 0} className={inputClass} placeholder={field.placeholder} />}
+              </Field>
+            ))}
+            <div className="flex justify-end gap-2">
+              <Button variant="ghost" onClick={() => rowDialog.current?.close()}>Cancel</Button>
+              <Button type="submit">{newRow.addLabel}</Button>
+            </div>
+          </form>
+        )}
+      </dialog>
     </div>
   )
 }
@@ -260,9 +297,10 @@ function RowEditor({
     <div className="bg-cream/70 border border-dark/10 rounded p-3 grid grid-cols-1 gap-3 items-start">
       {rowDef.fields.map((f) => (
         <div key={f.key} className="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-2 items-start">
-          <label className="text-xs font-semibold text-dark/55 md:pt-2.5">{f.label}</label>
+          <label htmlFor={`${rowDef.key}-${index}-${f.key}`} className="text-xs font-semibold text-dark/55 md:pt-2.5">{f.label}</label>
           {f.type === 'textarea' ? (
             <textarea
+              id={`${rowDef.key}-${index}-${f.key}`}
               value={row[f.key] ?? ''}
               placeholder={f.placeholder}
               rows={2}
@@ -272,6 +310,7 @@ function RowEditor({
           ) : (
             <input
               type="text"
+              id={`${rowDef.key}-${index}-${f.key}`}
               value={row[f.key] ?? ''}
               placeholder={f.placeholder}
               onChange={(e) => onChange(rowDef.key, index, { [f.key]: e.target.value })}

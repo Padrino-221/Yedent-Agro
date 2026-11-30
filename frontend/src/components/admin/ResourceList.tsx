@@ -75,9 +75,9 @@ export default function ResourceList<T extends { id: string }>({
   const [pageSize, setPageSize] = useState(10)
 
   const load = useCallback(async () => {
-    setError(null)
     try {
       setRows(await fetcher())
+      setError(null)
     } catch (err) {
       if (err instanceof AuthError) {
         router.replace('/admin/login')
@@ -88,7 +88,9 @@ export default function ResourceList<T extends { id: string }>({
   }, [fetcher, router])
 
   useEffect(() => {
-    load()
+    let active = true
+    queueMicrotask(() => { if (active) void load() })
+    return () => { active = false }
   }, [load])
 
   const filtered = useMemo(() => {
@@ -106,16 +108,17 @@ export default function ResourceList<T extends { id: string }>({
     return out
   }, [rows, query, searchText, filters, filterValues])
 
-  // Reset to the first page whenever the search, filters or page size change.
-  useEffect(() => {
+  function applyFilter(key: string, value: string) {
+    setFilterValues((previous) => ({ ...previous, [key]: value }))
     setPage(1)
-  }, [query, pageSize, filterValues])
+  }
 
+  const currentPage = Math.min(page, Math.max(1, Math.ceil((filtered?.length ?? 0) / pageSize)))
   const pageRows = useMemo(() => {
     if (!filtered) return null
-    const start = (page - 1) * pageSize
+    const start = (currentPage - 1) * pageSize
     return filtered.slice(start, start + pageSize)
-  }, [filtered, page, pageSize])
+  }, [filtered, currentPage, pageSize])
 
   async function handleToggle(row: T) {
     if (!publishable) return
@@ -170,7 +173,8 @@ export default function ResourceList<T extends { id: string }>({
         <input
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => { setQuery(e.target.value); setPage(1) }}
+          aria-label="Search records"
           placeholder="Search…"
           className="w-full max-w-xs px-3.5 py-2 text-sm bg-white border border-dark/20 rounded focus:outline-none focus:border-dark placeholder:text-dark/30"
         />
@@ -191,11 +195,11 @@ export default function ResourceList<T extends { id: string }>({
               items={[
                 {
                   label: 'All',
-                  onClick: () => setFilterValues((prev) => ({ ...prev, [f.key]: '' })),
+                  onClick: () => applyFilter(f.key, ''),
                 },
                 ...f.options.map((o) => ({
                   label: o.label,
-                  onClick: () => setFilterValues((prev) => ({ ...prev, [f.key]: o.value })),
+                  onClick: () => applyFilter(f.key, o.value),
                 })),
               ]}
             />
@@ -298,11 +302,11 @@ export default function ResourceList<T extends { id: string }>({
             </table>
           </div>
           <Pagination
-            page={page}
+            page={currentPage}
             pageSize={pageSize}
             total={filtered.length}
             onPageChange={setPage}
-            onPageSizeChange={setPageSize}
+            onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
           />
         </div>
       )}

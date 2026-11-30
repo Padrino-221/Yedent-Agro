@@ -3,11 +3,11 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { FiChevronRight, FiArrowUp } from 'react-icons/fi'
-import { PiPhoneDuotone, PiEnvelopeDuotone, PiMapPinDuotone, PiClockDuotone, PiArrowRightDuotone, PiBuildingsDuotone, PiLeafDuotone } from 'react-icons/pi'
+import { PiPhoneDuotone, PiEnvelopeDuotone, PiMapPinDuotone, PiClockDuotone, PiArrowRightDuotone, PiBuildingsDuotone } from 'react-icons/pi'
 import { useSettings } from '@/lib/useSettings'
 import { settingValue } from '@/lib/settingsUtils'
 import { getSocialLinks } from '@/lib/socials'
-import type { SiteSettings } from '@/lib/api'
+import type { SiteSettings, Subsidiary } from '@/lib/api'
 
 const footerLinks = [
   { setting: 'footer_link_about', name: 'About Us', href: '/about' },
@@ -18,13 +18,7 @@ const footerLinks = [
   { setting: 'footer_link_news', name: 'News & Events', href: '/news' },
 ]
 
-const subsidiaryLinks = [
-  { name: 'Yedent Agro Foods', href: '/about/subsidiaries/yedent-agro-foods', icon: PiLeafDuotone },
-  { name: 'Yedent Agro Bulk', href: '/about/subsidiaries/yedent-agro-bulk', icon: PiBuildingsDuotone },
-  { name: 'Naple Betta Farms', href: '/about/subsidiaries/naple-betta-farms', icon: PiLeafDuotone },
-]
-
-export default function Footer({ initialSettings }: { initialSettings?: SiteSettings | null }) {
+export default function Footer({ initialSettings, subsidiaries }: { initialSettings?: SiteSettings | null; subsidiaries: Subsidiary[] }) {
   const { settings, loading } = useSettings(initialSettings)
 
   const orgName = settingValue(settings, 'company_name', 'Yedent Agro Group')
@@ -96,7 +90,7 @@ export default function Footer({ initialSettings }: { initialSettings?: SiteSett
             <div className="lg:col-span-4">
               <Link href="/" className="flex items-center gap-3 mb-5 group">
                 <div className="w-12 h-12 rounded-full overflow-hidden bg-white flex items-center justify-center shrink-0">
-                  <Image src="/yedent-logo.png" alt="Yedent logo" width={44} height={44} className="w-full h-full object-contain" />
+                  <Image src={settingValue(settings, 'brand_logo_url', '/yedent-logo.png')} alt="Yedent logo" width={44} height={44} className="w-full h-full object-contain" />
                 </div>
                 <span className="text-lg font-bold text-white leading-tight" style={{ fontFamily: "'Archivo', sans-serif" }}>
                   {orgName}
@@ -147,14 +141,14 @@ export default function Footer({ initialSettings }: { initialSettings?: SiteSett
             <div className="lg:col-span-3">
               <span className="kicker-light mb-5">{settingValue(settings, 'footer_group_title', 'Our Group')}</span>
               <ul className="space-y-2.5">
-                {subsidiaryLinks.map(({ name, href, icon: Icon }) => (
-                  <li key={name}>
+                {subsidiaries.map(({ id, name, slug }) => (
+                  <li key={id}>
                     <Link
-                      href={href}
+                      href={`/about/subsidiaries/${slug}`}
                       className="group inline-flex items-center gap-2.5 text-white/60 hover:text-white text-sm transition-colors"
                     >
                       <span className="w-7 h-7 inline-flex items-center justify-center rounded bg-[#AFE67F]/15 text-[#AFE67F] group-hover:bg-[#AFE67F] group-hover:text-[#12281c] transition-colors" style={{ borderRadius: 5 }}>
-                        <Icon className="w-3.5 h-3.5" />
+                        <PiBuildingsDuotone className="w-3.5 h-3.5" />
                       </span>
                       <span className="group-hover:translate-x-0.5 transition-transform">{name}</span>
                     </Link>
@@ -208,8 +202,12 @@ export default function Footer({ initialSettings }: { initialSettings?: SiteSett
           </p>
           <div className="flex items-center gap-6">
             <div className="flex gap-5 text-xs text-white/35">
-              <Link href="/about" className="hover:text-white/70 transition-colors">{settingValue(settings, 'footer_privacy_label', 'Privacy')}</Link>
-              <Link href="/about" className="hover:text-white/70 transition-colors">{settingValue(settings, 'footer_terms_label', 'Terms')}</Link>
+              {settings?.footer_privacy_url && (
+                <Link href={settings.footer_privacy_url} className="hover:text-white/70 transition-colors">{settingValue(settings, 'footer_privacy_label', 'Privacy')}</Link>
+              )}
+              {settings?.footer_terms_url && (
+                <Link href={settings.footer_terms_url} className="hover:text-white/70 transition-colors">{settingValue(settings, 'footer_terms_label', 'Terms')}</Link>
+              )}
             </div>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

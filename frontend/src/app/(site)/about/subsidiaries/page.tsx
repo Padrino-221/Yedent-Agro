@@ -62,7 +62,7 @@ export default async function SubsidiariesPage() {
               <Link key={sub.id} href={`/about/subsidiaries/${sub.slug}`} className="card-premium overflow-hidden h-full group block">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
-                    src={subsidiaryImage(sub.slug)}
+                    src={sub.hero_image_url || subsidiaryImage(sub.slug)}
                     alt={sub.name}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"

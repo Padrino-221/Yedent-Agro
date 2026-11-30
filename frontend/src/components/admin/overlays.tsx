@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { PiXDuotone, PiWarningCircleDuotone, PiTrashDuotone } from 'react-icons/pi'
 import { Button } from './ui'
@@ -13,6 +13,7 @@ export function Modal({
   children,
   footer,
   size = 'md',
+  busy = false,
 }: {
   open: boolean
   onClose: () => void
@@ -21,19 +22,21 @@ export function Modal({
   children?: ReactNode
   footer?: ReactNode
   size?: 'sm' | 'md' | 'lg'
+  busy?: boolean
 }) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
   useEffect(() => {
     if (!open) return
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKey)
+    const dialog = dialogRef.current
+    const previousOverflow = document.body.style.overflow
+    dialog?.showModal()
     document.body.style.overflow = 'hidden'
     return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
+      dialog?.close()
+      document.body.style.overflow = previousOverflow
     }
-  }, [open, onClose])
+  }, [open])
 
   if (!open) return null
 
@@ -44,20 +47,27 @@ export function Modal({
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-[90] flex items-start sm:items-center justify-center p-4 sm:p-6">
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} aria-hidden />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        className={`relative w-full ${widths[size]} bg-white rounded-xl border border-dark/10`}
-      >
+    <dialog
+      ref={dialogRef}
+      aria-label={title}
+      aria-busy={busy}
+      onCancel={(event) => {
+        event.preventDefault()
+        if (!busy) onClose()
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget && !busy) onClose()
+      }}
+      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%_-_2rem)] overflow-y-auto ${widths[size]} rounded-xl border border-dark/10 bg-white p-0 backdrop:bg-black/50`}
+    >
         <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-dark/10">
           <div>
             <h2 className="text-lg font-bold text-dark">{title}</h2>
             {description && <p className="text-sm text-dark/55 mt-0.5">{description}</p>}
           </div>
           <button
+            type="button"
+            disabled={busy}
             onClick={onClose}
             className="shrink-0 p-1.5 rounded text-dark/40 hover:text-dark hover:bg-dark/5"
             aria-label="Close dialog"
@@ -67,8 +77,7 @@ export function Modal({
         </div>
         {children && <div className="px-6 py-5">{children}</div>}
         {footer && <div className="px-6 py-4 border-t border-dark/10 flex items-center justify-end gap-3">{footer}</div>}
-      </div>
-    </div>,
+    </dialog>,
     document.body
   )
 }
@@ -132,6 +141,7 @@ export function ConfirmDialog({
       onClose={onClose}
       title={title}
       size="sm"
+      busy={busy}
       footer={
         <>
           <Button variant="ghost" onClick={onClose} disabled={busy}>

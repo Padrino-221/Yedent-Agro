@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
@@ -45,7 +45,22 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const { user, loading, logout, isGroupAdmin } = useAuth()
   const router = useRouter()
   const pathname = usePathname()
+  const sidebarDialog = useRef<HTMLDialogElement>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  function closeSidebar() {
+    sidebarDialog.current?.close()
+    setSidebarOpen(false)
+  }
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    function closeOnDesktop() {
+      if (desktop.matches) closeSidebar()
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [])
 
   useEffect(() => {
     if (!loading && !user) {
@@ -71,7 +86,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const sidebar = (
     <div className="flex flex-col h-full">
       <div className="px-5 py-5 border-b border-white/10">
-        <Link href="/admin/dashboard" className="flex items-center gap-3" onClick={() => setSidebarOpen(false)}>
+        <Link href="/admin/dashboard" className="flex items-center gap-3" onClick={closeSidebar}>
           <div className="w-9 h-9 rounded-full bg-white overflow-hidden flex items-center justify-center shrink-0">
             <Image
               src="/yedent-logo.png"
@@ -97,7 +112,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setSidebarOpen(false)}
+                onClick={closeSidebar}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium ${
                   active ? 'bg-lime text-dark font-semibold' : 'text-white/75 hover:text-white hover:bg-white/10'
                 }`}
@@ -150,12 +165,21 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       <aside className="hidden lg:block fixed inset-y-0 left-0 w-64 bg-dark z-40">{sidebar}</aside>
 
       {/* Mobile sidebar */}
-      {sidebarOpen && (
-        <div className="lg:hidden fixed inset-0 z-50">
-          <div className="absolute inset-0 bg-black/50" onClick={() => setSidebarOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 bg-dark">{sidebar}</aside>
+      <dialog
+        id="admin-mobile-navigation"
+        ref={sidebarDialog}
+        onClose={() => setSidebarOpen(false)}
+        onClick={(event) => { if (event.target === event.currentTarget) closeSidebar() }}
+        aria-label="Admin navigation"
+        className="lg:hidden m-0 max-h-none h-dvh w-72 max-w-[90vw] overflow-visible bg-dark p-0 backdrop:bg-black/50"
+      >
+        <div className="relative h-full">
+          <button type="button" onClick={closeSidebar} aria-label="Close navigation" className="absolute right-2 top-2 z-10 rounded p-2 text-white hover:bg-white/10">
+            <PiXDuotone className="h-5 w-5" />
+          </button>
+          {sidebar}
         </div>
-      )}
+      </dialog>
 
       {/* Main column */}
       <div className="lg:pl-64">
@@ -164,8 +188,15 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           <Link href="/admin/dashboard" className="font-bold uppercase tracking-wide text-sm">
             Yedent CMS
           </Link>
-          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-1.5" aria-label="Toggle menu">
-            {sidebarOpen ? <PiXDuotone className="w-5 h-5" /> : <PiListDuotone className="w-5 h-5" />}
+          <button
+            type="button"
+            onClick={() => { sidebarDialog.current?.showModal(); setSidebarOpen(true) }}
+            className="p-1.5"
+            aria-label="Open navigation"
+            aria-controls="admin-mobile-navigation"
+            aria-expanded={sidebarOpen}
+          >
+            <PiListDuotone className="w-5 h-5" />
           </button>
         </div>
 

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { adminApi, AuthError, type AdminUser } from '@/lib/admin-api'
+import { adminApi, AuthError } from '@/lib/admin-api'
 import { useAuth } from '@/lib/admin-auth'
 import { PageHeader, Loading, ErrorState } from '@/components/admin/ui'
 import {
@@ -37,13 +37,12 @@ interface Counts {
 export default function AdminDashboardPage() {
   const router = useRouter()
   const { user, isGroupAdmin } = useAuth()
-  const [counts, setCounts] = useState<Counts | null>(null)
+  const [counts, setCounts] = useState<Partial<Counts> | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   const load = useCallback(async () => {
-    setError(null)
     try {
-      const [products, subsidiaries, departments, salesReps, awards, heroSlides, partners, leaders, news] = await Promise.all([
+      const [products, subsidiaries, departments, salesReps, awards, heroSlides, partners, leaders, news] = await Promise.allSettled([
         adminApi.products.list(),
         adminApi.subsidiaries.list(),
         adminApi.departments.list(),
@@ -54,22 +53,25 @@ export default function AdminDashboardPage() {
         adminApi.leaders.list(),
         adminApi.news.list(),
       ])
-      let users: AdminUser[] = []
-      if (isGroupAdmin) {
-        users = await adminApi.users.list().catch(() => [])
-      }
+      const users = isGroupAdmin ? await Promise.allSettled([adminApi.users.list()]) : []
+      const failure = [products, subsidiaries, departments, salesReps, awards, heroSlides, partners, leaders, news, ...users]
+        .find((result) => result.status === 'rejected' && result.reason instanceof AuthError)
+      if (failure?.status === 'rejected') throw failure.reason
+      const count = (result?: PromiseSettledResult<unknown[]>) =>
+        result?.status === 'fulfilled' ? result.value.length : undefined
+      setError(null)
       setCounts({
-        products: products.length,
-        productsPublished: products.filter((p) => p.is_published).length,
-        subsidiaries: subsidiaries.length,
-        departments: departments.length,
-        salesReps: salesReps.length,
-        awards: awards.length,
-        heroSlides: heroSlides.length,
-        partners: partners.length,
-        leaders: leaders.length,
-        news: news.length,
-        users: users.length,
+        products: count(products),
+        productsPublished: products.status === 'fulfilled' ? products.value.filter((p) => p.is_published).length : undefined,
+        subsidiaries: count(subsidiaries),
+        departments: count(departments),
+        salesReps: count(salesReps),
+        awards: count(awards),
+        heroSlides: count(heroSlides),
+        partners: count(partners),
+        leaders: count(leaders),
+        news: count(news),
+        users: count(users[0]),
       })
     } catch (err) {
       if (err instanceof AuthError) {
@@ -81,11 +83,13 @@ export default function AdminDashboardPage() {
   }, [router, isGroupAdmin])
 
   useEffect(() => {
-    load()
+    let active = true
+    queueMicrotask(() => { if (active) void load() })
+    return () => { active = false }
   }, [load])
 
   const cards = [
-    { label: 'Products', value: counts?.products, sub: `${counts?.productsPublished ?? 0} published`, href: '/admin/products', icon: PiPackageDuotone },
+    { label: 'Products', value: counts?.products, sub: counts?.productsPublished === undefined ? undefined : `${counts.productsPublished} published`, href: '/admin/products', icon: PiPackageDuotone },
     { label: 'Subsidiaries', value: counts?.subsidiaries, href: '/admin/subsidiaries', icon: PiSquaresFourDuotone },
     { label: 'Departments', value: counts?.departments, href: '/admin/departments', icon: PiShieldCheckDuotone },
     { label: 'Sales Reps', value: counts?.salesReps, href: '/admin/sales-reps', icon: PiMapPinDuotone },
@@ -125,7 +129,7 @@ export default function AdminDashboardPage() {
                   <span className="text-dark/45 text-xs font-semibold uppercase tracking-wide">{c.label}</span>
                   <c.icon className="w-5 h-5 text-lime-700" />
                 </div>
-                <p className="text-3xl font-bold text-dark leading-none">{c.value ?? '–'}</p>
+                <p className={c.value === undefined ? "text-sm text-dark/60" : "text-3xl font-bold text-dark leading-none"}>{c.value ?? 'Unavailable'}</p>
                 {c.sub && <p className="text-xs text-dark/45 mt-1.5">{c.sub}</p>}
               </Link>
             ))}

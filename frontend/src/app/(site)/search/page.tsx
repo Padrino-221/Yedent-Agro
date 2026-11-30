@@ -117,7 +117,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                       <Card className="h-full flex flex-col">
                         <div className="relative aspect-[4/3] overflow-hidden mb-5">
                           <Image
-                            src={subsidiaryImage(sub.slug)}
+                            src={sub.hero_image_url || subsidiaryImage(sub.slug)}
                             alt={sub.name}
                             fill
                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -151,7 +151,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                       <Card className="h-full flex flex-col">
                         <div className="relative aspect-[4/3] overflow-hidden mb-5">
                           <Image
-                            src={sectorImage(product.sector)}
+                            src={product.cover_image_url || sectorImage(product.sector)}
                             alt={product.name}
                             fill
                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -185,7 +185,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                       <Card className="h-full">
                         <div className="relative aspect-[4/3] overflow-hidden mb-4">
                           <Image
-                            src={newsImage}
+                            src={item.image_url || newsImage}
                             alt={item.title}
                             fill
                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

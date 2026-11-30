@@ -55,6 +55,7 @@ export default async function SubsidiaryDetailPage({ params }: { params: Promise
                 Back to Subsidiaries
               </Link>
               <span className="kicker mb-4">Our Subsidiaries</span>
+              {sub.logo_url && <Image src={sub.logo_url} alt={sub.name + ' logo'} width={96} height={96} className="mb-4 h-24 w-24 object-contain" />}
               <h1 className="text-4xl md:text-5xl font-serif text-dark leading-[1.05] mb-6">{sub.name}</h1>
               <p className="text-dark/75 text-lg leading-relaxed mb-8">{sub.description}</p>
               <div className="flex flex-wrap gap-4">
@@ -73,7 +74,7 @@ export default async function SubsidiaryDetailPage({ params }: { params: Promise
               <div className="absolute -inset-4 bg-lime -rotate-3 translate-x-4 translate-y-4" />
               <div className="relative aspect-[4/3] overflow-hidden border-4 border-cream bg-white">
                 <Image
-                  src={subsidiaryImage(sub.slug)}
+                  src={sub.hero_image_url || subsidiaryImage(sub.slug)}
                   alt={sub.name}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -101,7 +102,7 @@ export default async function SubsidiaryDetailPage({ params }: { params: Promise
                   <Card className="h-full">
                     <div className="relative aspect-[4/3] overflow-hidden mb-4">
                       <Image
-                        src={sectorImage(product.sector)}
+                        src={product.cover_image_url || sectorImage(product.sector)}
                         alt={product.name}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

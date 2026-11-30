@@ -49,11 +49,11 @@ export default function AdminLoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-semibold text-dark mb-1.5">Email address</label>
+              <label className="block text-sm font-semibold text-dark mb-1.5" htmlFor="admin-login-email">Email address</label>
               <div className="relative">
                 <PiEnvelopeDuotone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-dark/35" />
                 <input
-                  type="email"
+                  id="admin-login-email" type="email"
                   required
                   autoComplete="username"
                   value={email}
@@ -64,11 +64,11 @@ export default function AdminLoginPage() {
               </div>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-dark mb-1.5">Password</label>
+              <label className="block text-sm font-semibold text-dark mb-1.5" htmlFor="admin-login-password">Password</label>
               <div className="relative">
                 <PiLockKeyDuotone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-dark/35" />
                 <input
-                  type={showPassword ? 'text' : 'password'}
+                  id="admin-login-password" type={showPassword ? 'text' : 'password'}
                   required
                   autoComplete="current-password"
                   value={password}

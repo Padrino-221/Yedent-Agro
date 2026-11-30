@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import { getSettings, getAwards } from '@/lib/api'
 import { SectionHeader, Card } from '@/components/SectionComponents'
@@ -53,7 +54,8 @@ export default async function AwardsPage() {
                 <div className="w-20 h-20 mx-auto mb-5 rounded-lg bg-lime/20 flex items-center justify-center text-lime group-hover:bg-lime group-hover:text-dark transition-all">
                   <PiTrophyDuotone className="w-10 h-10" />
                 </div>
-                <h3 className="text-lg font-serif text-dark mb-2">{award.title}</h3>
+                {award.image_url && <Image src={award.image_url} alt="" width={160} height={96} className="mb-3 h-24 w-auto object-contain" />}
+                  <h3 className="text-lg font-serif text-dark mb-2">{award.title}</h3>
                 <p className="text-dark/75 text-sm mb-1">{award.conferring_body}</p>
                 <p className="text-dark/45 text-sm font-medium">{award.award_year}</p>
                 {award.description && <p className="mt-4 text-dark/75 text-sm">{award.description}</p>}

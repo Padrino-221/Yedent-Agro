@@ -71,13 +71,13 @@ function LeaderCard({ leader }: { leader: Leader }) {
   )
 }
 
-function DepartmentCard({ dept }: { dept: Department }) {
+function DepartmentCard({ dept, headLabel }: { dept: Department; headLabel: string }) {
   const person = dept.head_of_department || dept.name
   return (
     <div className="card-premium overflow-hidden flex flex-col md:flex-row">
       <Portrait src={dept.head_image_url} alt={dept.name} name={person} />
       <div className="flex-1 p-7 md:p-8 flex flex-col justify-center items-start">
-        <h3 className="text-xl md:text-2xl font-serif text-dark mb-1.5">{person}</h3>
+        <h3 className="text-xl md:text-2xl font-serif text-dark mb-1.5">{dept.head_of_department && <span className="text-sm text-dark/60">{headLabel} </span>}{person}</h3>
         {dept.head_of_department && (
           <p className="text-lime-700 text-[11px] font-bold uppercase tracking-[0.18em] mb-4">{dept.name}</p>
         )}
@@ -97,6 +97,7 @@ export default async function DepartmentsPage() {
   // Only show leadership-level departments on this page; subsidiary department lists
   // live on the subsidiary pages themselves.
   const leadershipDepts = departments.filter((d) => !d.subsidiary_id)
+  const subsidiaryDepts = departments.filter((d) => d.subsidiary_id)
 
   return (
     <>
@@ -150,13 +151,29 @@ export default async function DepartmentsPage() {
             />
             <div className="grid md:grid-cols-2 gap-6">
               {leadershipDepts.map((dept) => (
-                <DepartmentCard key={dept.id} dept={dept} />
+                <DepartmentCard key={dept.id} dept={dept} headLabel={settingValue(settings, 'departments_head_label', 'Head:')} />
               ))}
             </div>
           </div>
         </section>
       )}
 
+      {subsidiaryDepts.length > 0 && (
+        <section className="section-padding bg-cream">
+          <div className="container-wide">
+            <SectionHeader
+              kicker={settingValue(settings, 'departments_subsidiary_kicker', 'Subsidiaries')}
+              heading={settingValue(settings, 'departments_subsidiary_heading', 'Subsidiary Leadership')}
+              description={settingValue(settings, 'departments_subsidiary_description', 'Meet the leaders of our subsidiary departments.')}
+            />
+            <div className="grid gap-5 md:grid-cols-2">
+              {subsidiaryDepts.map((dept) => (
+                <DepartmentCard key={dept.id} dept={dept} headLabel={settingValue(settings, 'departments_head_label', 'Head:')} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   )
 }

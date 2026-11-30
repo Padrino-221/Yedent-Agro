@@ -27,5 +27,5 @@ export function useSettings(initialSettings?: SiteSettings | null) {
     }
   }, [initialSettings])
 
-  return { settings, loading }
+  return { settings: initialSettings ?? settings, loading: !initialSettings && loading }
 }

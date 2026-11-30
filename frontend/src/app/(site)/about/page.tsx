@@ -87,7 +87,7 @@ export default async function AboutPage() {
               <div className="absolute -inset-4 bg-lime -rotate-3 translate-x-4 translate-y-4" />
               <div className="relative aspect-[4/3] overflow-hidden border-4 border-cream bg-white">
                 <Image
-                  src="/about-hero.jpg"
+                  src={settingValue(settings, 'about_hero_image', '/about-hero.jpg')}
                   alt="Yedent Agro Group"
                   fill
                   className="object-cover"
@@ -177,7 +177,7 @@ export default async function AboutPage() {
               <Link key={sub.id} href={`/about/subsidiaries/${sub.slug}`} className="card-premium overflow-hidden h-full group block">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
-                    src={subsidiaryImage(sub.slug)}
+                    src={sub.hero_image_url || subsidiaryImage(sub.slug)}
                     alt={sub.name}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -212,7 +212,8 @@ export default async function AboutPage() {
                 <div className="w-16 h-16 mx-auto mb-4 rounded-lg bg-lime/20 flex items-center justify-center text-lime">
                   <PiTrophyDuotone className="w-8 h-8" />
                 </div>
-                <h3 className="text-lg font-serif text-dark mb-2">{award.title}</h3>
+                {award.image_url && <Image src={award.image_url} alt="" width={160} height={96} className="mb-3 h-24 w-auto object-contain" />}
+                  <h3 className="text-lg font-serif text-dark mb-2">{award.title}</h3>
                 <p className="text-dark/75 text-sm">{award.conferring_body} — {award.award_year}</p>
               </Card>
             ))}

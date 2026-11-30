@@ -206,29 +206,20 @@ export function SelectInput({
   value,
   onChange,
   options,
+  id,
+  ariaLabel,
 }: {
+  id?: string
+  ariaLabel?: string
   value: string
   onChange: (v: string) => void
   options: { value: string; label: string }[]
 }) {
-  const selected = options.find((o) => o.value === value)
   return (
-    <Dropdown
-      block
-      caret
-      align="left"
-      label="Select option"
-      width="trigger"
-      trigger={
-        <span className={`${inputClass} inline-flex items-center justify-between gap-2 text-left`}>
-          <span className="truncate">{selected?.label ?? 'Select…'}</span>
-        </span>
-      }
-      items={options.map((o) => ({
-        label: o.label,
-        onClick: () => onChange(o.value),
-      }))}
-    />
+    <select id={id} aria-label={ariaLabel} className={inputClass} value={value} onChange={(event) => onChange(event.target.value)}>
+      {!options.some((option) => option.value === value) && <option value={value}>Select…</option>}
+      {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+    </select>
   )
 }
 

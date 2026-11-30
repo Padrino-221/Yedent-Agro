@@ -43,6 +43,15 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
   const phonePrimary = settingValue(settings, 'phone_primary', '+233 20 816 6021')
   const email = settingValue(settings, 'email', 'info@yedentghana.com')
   const socials = getSocialLinks(settings)
+  const logo = settingValue(settings, 'brand_logo_url', '/yedent-logo.png')
+  const brandName = settingValue(settings, 'brand_header_name', 'Yedent')
+  const brandSubtitle = settingValue(settings, 'brand_header_subtitle', 'Agro Group of Companies')
+  const quoteLabel = settingValue(settings, 'header_quote_label', 'Request a quote')
+  const productsLabel = settingValue(settings, 'header_products_label', 'Buy products')
+
+  function navigationLabel(item: { href: string; name: string }) {
+    return settingValue(settings, `header_nav_${item.href.slice(1).replaceAll('/', '_') || 'home'}`, item.name)
+  }
 
   function isActive(href: string) {
     if (href === '/') return pathname === '/'
@@ -107,7 +116,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
               </a>
               <span className="text-white/30">|</span>
               <Link href="/contact" className="text-[#82db58] hover:text-white font-bold uppercase tracking-wider text-sm transition-colors">
-                REQUEST A QUOTE
+                {quoteLabel}
               </Link>
             </div>
             <div className="flex items-center gap-4 text-white/80">
@@ -128,8 +137,8 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
           <Link href="/" className="flex items-center gap-3.5 shrink-0 group">
             <div className="w-16 h-16 rounded-full overflow-hidden bg-white shrink-0">
               <Image
-                src="/yedent-logo.png"
-                alt="Yedent Agro Group Logo"
+                src={logo}
+                alt=""
                 width={64}
                 height={64}
                 className="w-full h-full object-contain"
@@ -138,10 +147,10 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
             </div>
             <div className="flex flex-col justify-center font-body">
               <span className="text-3xl font-bold tracking-normal text-white uppercase leading-none" style={{ fontFamily: "'Archivo', sans-serif", letterSpacing: '0.02em' }}>
-                YEDENT
+                {brandName}
               </span>
               <span className="text-[11px] font-bold tracking-widest text-white/80 uppercase mt-1" style={{ fontFamily: "'Archivo Narrow', sans-serif" }}>
-                AGRO GROUP OF COMPANIES
+                {brandSubtitle}
               </span>
             </div>
           </Link>
@@ -154,7 +163,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
               if (!hasChildren) {
                 return (
                   <Link
-                    key={item.name}
+                    key={navigationLabel(item)}
                     href={item.href}
                     className={`text-base font-semibold tracking-wide transition-all py-1 ${
                       active
@@ -162,12 +171,12 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
                         : 'text-white/90 hover:text-[#82db58]'
                     }`}
                   >
-                    {item.name}
+                    {navigationLabel(item)}
                   </Link>
                 )
               }
               return (
-                <div key={item.name} className="relative group">
+                <div key={navigationLabel(item)} className="relative group">
                   <Link
                     href={item.href}
                     className={`inline-flex items-center gap-1 text-base font-semibold tracking-wide transition-all py-1 ${
@@ -176,18 +185,18 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
                         : 'text-white/90 hover:text-[#82db58]'
                     }`}
                   >
-                    {item.name}
+                    {navigationLabel(item)}
                     <FiChevronDown className="w-3.5 h-3.5 text-white/60 group-hover:rotate-180 transition-transform" />
                   </Link>
                   <div className="absolute top-full left-0 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                     <div className="bg-[#12281c] border border-white/10 py-2 min-w-[180px]">
                       {item.children!.map((child) => (
                         <Link
-                          key={child.name}
+                          key={navigationLabel(child)}
                           href={child.href}
                           className="block px-4 py-2.5 text-sm text-white/85 hover:text-[#82db58] hover:bg-white/5 transition-colors"
                         >
-                          {child.name}
+                          {navigationLabel(child)}
                         </Link>
                       ))}
                     </div>
@@ -211,7 +220,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
               href="/products"
               className="border border-white/90 text-white hover:bg-white hover:text-[#12281c] font-bold text-sm tracking-wider uppercase px-6 py-3 transition-all duration-200"
             >
-              BUY PRODUCTS
+              {productsLabel}
             </Link>
           </div>
 
@@ -258,8 +267,8 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full overflow-hidden bg-white shrink-0">
                   <Image
-                    src="/yedent-logo.png"
-                    alt="Yedent Agro Group Logo"
+                    src={logo}
+                    alt=""
                     width={48}
                     height={48}
                     className="w-full h-full object-contain"
@@ -267,10 +276,10 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
                 </div>
                 <div className="flex flex-col justify-center font-body">
                   <span className="text-xl font-bold tracking-normal text-white uppercase leading-none" style={{ fontFamily: "'Archivo', sans-serif", letterSpacing: '0.02em' }}>
-                    YEDENT
+                    {brandName}
                   </span>
                   <span className="text-[10px] font-bold tracking-widest text-white/80 uppercase mt-1" style={{ fontFamily: "'Archivo Narrow', sans-serif" }}>
-                    AGRO GROUP OF COMPANIES
+                    {brandSubtitle}
                   </span>
                 </div>
               </div>
@@ -288,7 +297,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
               {navigation.map((item) => {
                 const hasChildren = item.children && item.children.length > 0
                 return (
-                  <div key={item.name}>
+                  <div key={navigationLabel(item)}>
                     {hasChildren ? (
                       <>
                         <Link
@@ -298,17 +307,17 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
                           }`}
                           onClick={() => setMobileMenuOpen(false)}
                         >
-                          {item.name}
+                          {navigationLabel(item)}
                         </Link>
                         <div className="pl-4 flex flex-col gap-1.5 mt-1 mb-3">
                           {item.children!.map((child) => (
                             <Link
-                              key={child.name}
+                              key={navigationLabel(child)}
                               href={child.href}
                               className="py-2.5 px-3 text-base font-medium text-white/70 hover:text-[#82db58] rounded"
                               onClick={() => setMobileMenuOpen(false)}
                             >
-                              {child.name}
+                              {navigationLabel(child)}
                             </Link>
                           ))}
                         </div>
@@ -321,7 +330,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
                         }`}
                         onClick={() => setMobileMenuOpen(false)}
                       >
-                        {item.name}
+                        {navigationLabel(item)}
                       </Link>
                     )}
                   </div>
@@ -334,7 +343,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
                   className="w-full block text-center border border-white/90 text-white font-bold text-sm tracking-wider uppercase py-3 px-4"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  BUY PRODUCTS
+                  {productsLabel}
                 </Link>
               </div>
             </div>

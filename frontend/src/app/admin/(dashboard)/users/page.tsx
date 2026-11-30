@@ -13,6 +13,8 @@ import {
   PiPencilSimpleDuotone,
   PiTrashDuotone,
   PiDotsThreeVerticalDuotone,
+  PiEyeDuotone,
+  PiEyeSlashDuotone,
 } from 'react-icons/pi'
 
 export default function UsersPage() {
@@ -27,6 +29,7 @@ export default function UsersPage() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [role, setRole] = useState<'dept_admin' | 'group_admin'>('dept_admin')
 
   // Edit state
@@ -36,11 +39,12 @@ export default function UsersPage() {
   const [editRole, setEditRole] = useState<'dept_admin' | 'group_admin'>('dept_admin')
   const [editActive, setEditActive] = useState(true)
   const [newPassword, setNewPassword] = useState('')
+  const [showNewPassword, setShowNewPassword] = useState(false)
 
   const load = useCallback(async () => {
-    setError(null)
     try {
       setUsers(await adminApi.users.list())
+      setError(null)
     } catch (err) {
       if (err instanceof AuthError) {
         router.replace('/admin/login')
@@ -51,7 +55,10 @@ export default function UsersPage() {
   }, [router])
 
   useEffect(() => {
-    if (isGroupAdmin) load()
+    if (!isGroupAdmin) return
+    let active = true
+    queueMicrotask(() => { if (active) void load() })
+    return () => { active = false }
   }, [isGroupAdmin, load])
 
   async function handleCreate(e: FormEvent) {
@@ -144,10 +151,20 @@ export default function UsersPage() {
       <div className="bg-white border border-dark/10 rounded-lg p-6 mb-8">
         <h2 className="text-base font-bold text-dark uppercase tracking-wide text-sm mb-4">Add a new user</h2>
         <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" required className={inputClass} />
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" required className={inputClass} />
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Temporary password" required minLength={6} className={inputClass} />
+          <label className="space-y-1 text-sm font-medium">Full name
+            <input type="text" value={name} onChange={(e) => setName(e.target.value)} required className={inputClass} />
+          </label>
+          <label className="space-y-1 text-sm font-medium">Email address
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className={inputClass} />
+          </label>
+          <div className="relative">
+            <input aria-label="Temporary password" type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Temporary password" required minLength={6} className={`${inputClass} pr-10`} />
+            <button type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 px-3 flex items-center text-dark/40 hover:text-dark">
+              {showPassword ? <PiEyeSlashDuotone className="w-4 h-4" /> : <PiEyeDuotone className="w-4 h-4" />}
+            </button>
+          </div>
           <SelectInput
+            ariaLabel="New user role"
             value={role}
             onChange={(v) => setRole(v as 'dept_admin' | 'group_admin')}
             options={[
@@ -257,8 +274,9 @@ export default function UsersPage() {
       >
         <div className="grid grid-cols-1 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-dark/60 mb-1.5">Role</label>
+            <label className="block text-xs font-semibold text-dark/60 mb-1.5" htmlFor="edit-user-role">Role</label>
             <SelectInput
+              id="edit-user-role"
               value={editRole}
               onChange={(v) => setEditRole(v as 'dept_admin' | 'group_admin')}
               options={[
@@ -268,14 +286,19 @@ export default function UsersPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-dark/60 mb-1.5">New password (optional)</label>
-            <input
-              type="password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="Leave blank to keep current password"
-              className={inputClass}
-            />
+            <label className="block text-xs font-semibold text-dark/60 mb-1.5" htmlFor="edit-user-password">New password (optional)</label>
+            <div className="relative">
+              <input
+                type={showNewPassword ? 'text' : 'password'}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                id="edit-user-password" placeholder="Leave blank to keep current password"
+                className={`${inputClass} pr-10`}
+              />
+              <button type="button" onClick={() => setShowNewPassword((v) => !v)} aria-label={showNewPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 px-3 flex items-center text-dark/40 hover:text-dark">
+                {showNewPassword ? <PiEyeSlashDuotone className="w-4 h-4" /> : <PiEyeDuotone className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
           <label className="flex items-center gap-2 text-sm text-dark/70">
             <input type="checkbox" checked={editActive} onChange={(e) => setEditActive(e.target.checked)} className="w-4 h-4 accent-lime-600" />

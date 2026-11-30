@@ -79,7 +79,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
           </div>
 
           <div className="relative aspect-[16/9] overflow-hidden border-4 border-cream bg-white mb-8">
-            <Image src={newsImage} alt={item.title} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" priority />
+            <Image src={item.image_url || newsImage} alt={item.title} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" priority />
           </div>
 
           {item.body && (

@@ -55,7 +55,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <div className="space-y-4">
               <div className="relative aspect-[4/3] overflow-hidden border-4 border-cream bg-white">
                 <Image
-                  src={sectorImage(product.sector)}
+                  src={product.cover_image_url || sectorImage(product.sector)}
                   alt={product.name}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -63,6 +63,19 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   priority
                 />
               </div>
+              {product.images.length > 0 && (
+                <div className="mt-4 grid grid-cols-2 gap-4">
+                  {product.images.map((image, index) => (
+                    <figure key={index}>
+                      <Image src={image.image_url} alt={image.caption || product.name} width={640} height={480} className="aspect-[4/3] w-full object-cover" />
+                      {image.caption && <figcaption className="mt-1 text-sm text-dark/70">{image.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              )}
+              {product.video_url && !product.videos.some((video) => video.video_url === product.video_url) && (
+                <div className="mt-4"><YouTubeVideo videoUrl={product.video_url} title={product.name} /></div>
+              )}
               {product.videos.length > 0 && (
                 <div className="grid sm:grid-cols-2 gap-4">
                   {product.videos.map((video, i) => (

@@ -1,3 +1,4 @@
+import ContactForm from '@/components/ContactForm'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { getSettings } from '@/lib/api'
@@ -57,7 +58,7 @@ export default async function ContactPage() {
               <h2 className="text-3xl font-serif text-dark mb-8">{settingValue(settings, 'contact_head_heading', 'Our Main Contacts')}</h2>
 
               <div className="space-y-6">
-                {settings?.head_office_address && (
+                {(settings?.head_office_address || settings?.head_office_plot || settings?.gps_address) && (
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-lg bg-lime/20 flex items-center justify-center text-lime flex-shrink-0">
                       <PiMapPinDuotone className="w-6 h-6" />
@@ -65,6 +66,8 @@ export default async function ContactPage() {
                     <div>
                       <p className="font-semibold text-dark">{settingValue(settings, 'contact_address_label', 'Address')}</p>
                       <p className="text-dark/75">{settings.head_office_address}</p>
+                      {settings.head_office_plot && <p className="text-dark/75">{settings.head_office_plot}</p>}
+                      {settings.gps_address && <p className="text-dark/75">{settings.gps_address}</p>}
                     </div>
                   </div>
                 )}
@@ -133,13 +136,13 @@ export default async function ContactPage() {
             <Card className="p-8">
               <span className="kicker mb-4">{settingValue(settings, 'contact_form_kicker', 'Send a Message')}</span>
               <h2 className="text-2xl font-serif text-dark mb-6">{settingValue(settings, 'contact_form_heading', 'We\'d Love to Hear From You')}</h2>
-              <form className="space-y-4">
+              <ContactForm email={settings?.email || 'info@yedentghana.com'}>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-dark mb-1" htmlFor="name">{settingValue(settings, 'contact_form_name_label', 'Name')}</label>
                     <input
                       type="text"
-                      id="name"
+                      id="name" name="name"
                       className="w-full px-4 py-3 border border-dark/15 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-lime"
                       placeholder={settingValue(settings, 'contact_form_name_placeholder', 'Your name')}
                       required
@@ -149,7 +152,7 @@ export default async function ContactPage() {
                     <label className="block text-sm font-medium text-dark mb-1" htmlFor="email">{settingValue(settings, 'contact_form_email_label', 'Email')}</label>
                     <input
                       type="email"
-                      id="email"
+                      id="email" name="email"
                       className="w-full px-4 py-3 border border-dark/15 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-lime"
                       placeholder={settingValue(settings, 'contact_form_email_placeholder', 'Your email')}
                       required
@@ -160,7 +163,7 @@ export default async function ContactPage() {
                   <label className="block text-sm font-medium text-dark mb-1" htmlFor="subject">{settingValue(settings, 'contact_form_subject_label', 'Subject')}</label>
                   <input
                     type="text"
-                    id="subject"
+                    id="subject" name="subject"
                     className="w-full px-4 py-3 border border-dark/15 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-lime"
                     placeholder={settingValue(settings, 'contact_form_subject_placeholder', 'How can we help?')}
                   />
@@ -168,7 +171,7 @@ export default async function ContactPage() {
                 <div>
                   <label className="block text-sm font-medium text-dark mb-1" htmlFor="message">{settingValue(settings, 'contact_form_message_label', 'Message')}</label>
                   <textarea
-                    id="message"
+                    id="message" name="message"
                     rows={5}
                     className="w-full px-4 py-3 border border-dark/15 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-lime"
                     placeholder={settingValue(settings, 'contact_form_message_placeholder', 'Your message')}
@@ -179,7 +182,8 @@ export default async function ContactPage() {
                   {settingValue(settings, 'contact_form_submit', 'Send Message')}
                   <PiArrowRightDuotone className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
-              </form>
+              </ContactForm>
+              <p className="mt-2 text-sm text-dark/70">This opens a draft in your email app for you to send.</p>
             </Card>
           </div>
         </div>
