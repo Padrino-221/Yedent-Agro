@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
@@ -36,6 +36,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
+  const [hasScrolled, setHasScrolled] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
   const { settings } = useSettings(initialSettings)
@@ -50,6 +51,16 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
 
   const isHome = pathname === '/'
 
+  useEffect(() => {
+    function updateScrollPosition() {
+      setHasScrolled(window.scrollY > 0)
+    }
+
+    updateScrollPosition()
+    window.addEventListener('scroll', updateScrollPosition, { passive: true })
+    return () => window.removeEventListener('scroll', updateScrollPosition)
+  }, [])
+
   function handleSearchSubmit(e: FormEvent) {
     e.preventDefault()
     const q = searchQuery.trim()
@@ -60,7 +71,7 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
   }
 
   return (
-    <header className={`${isHome ? 'absolute' : 'relative'} top-0 left-0 right-0 z-50 w-full`}>
+    <header className={`${isHome ? 'fixed' : 'sticky'} top-0 left-0 right-0 z-50 w-full`}>
       {/* Top contact bar */}
       <div className="bg-[#1c3826] text-white border-b border-white/10">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
@@ -110,8 +121,8 @@ export default function Header({ initialSettings }: { initialSettings?: SiteSett
         </div>
       </div>
 
-      {/* Main Navigation Header overlaying Hero */}
-      <nav className={`${isHome ? 'bg-transparent' : 'bg-[#233F2E]'} border-b border-white/15 text-white px-4 sm:px-8 lg:px-12 py-5 lg:py-6`}>
+      {/* Main navigation */}
+      <nav className={`${isHome && !hasScrolled ? 'bg-transparent' : 'bg-[#233F2E]'} border-b border-white/15 text-white px-4 sm:px-8 lg:px-12 py-5 lg:py-6`}>
         <div className="max-w-[1400px] mx-auto flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3.5 shrink-0 group">
